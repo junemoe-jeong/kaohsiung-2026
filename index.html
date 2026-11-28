@@ -62,7 +62,9 @@
     pointer-events:none;
   }
   .hero__row{display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;z-index:1}
-  .brand{display:flex;align-items:center;gap:9px;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(238,244,255,.72)}
+  .brand{display:flex;align-items:center;gap:9px;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(238,244,255,.72);white-space:nowrap;min-width:0}
+  .brand__sub{overflow:hidden;text-overflow:ellipsis}
+  @media(max-width:470px){.brand__sub{display:none}}
   .brand b{color:#fff;font-weight:700;letter-spacing:.02em;text-transform:none;font-size:13.5px}
   .brand__dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(45,212,191,.18)}
   .tools{display:flex;gap:8px}
@@ -339,7 +341,7 @@
 <header class="hero">
   <div class="wrap">
     <div class="hero__row">
-      <div class="brand"><span class="brand__dot"></span><b>STANDARD AMC</b> · KAOHSIUNG 2026</div>
+      <div class="brand"><span class="brand__dot"></span><b>STANDARD AMC</b><span class="brand__sub">· KAOHSIUNG 2026</span></div>
       <div class="tools">
         <button class="icon-btn" id="shareBtn" aria-label="링크 복사하기" title="링크 복사">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
@@ -576,7 +578,7 @@
       panel.hidden = !on;
     });
     if (push && history.replaceState) history.replaceState(null, "", "#" + name);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (push) document.getElementById("main").scrollIntoView({ behavior: "smooth", block: "start" });
   }
   TABS.forEach(function(t){
     document.getElementById("tab-" + t).addEventListener("click", function(){ showTab(t, true); });
@@ -592,7 +594,7 @@
     var ttl = document.getElementById("cdTitle");
     var sub = document.getElementById("cdSub");
     if (now < depart){
-      num.innerHTML = "D-" + days + "<small>일</small>";
+      num.textContent = "D-" + days;
       ttl.textContent = "출국까지 " + days + "일";
       sub.textContent = "BR145 · 12/11(금) 11:45 인천 T1 → 13:55 가오슝";
     } else if (now < ret){
