@@ -386,7 +386,7 @@
   /* 다크 테마에서는 무료 OSM 타일을 CSS로 반전해 다크 지도로 보여줍니다 */
   #routeMap .leaflet-tile-pane{transition:filter .3s ease}
   html[data-theme="dark"] #routeMap .leaflet-tile-pane{
-    filter:invert(1) hue-rotate(180deg) brightness(.92) contrast(.92) saturate(.7);
+    filter:grayscale(1) invert(1) brightness(.86) contrast(1.06);
   }
   .pp__kind{display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:750;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
   .pp__no{
