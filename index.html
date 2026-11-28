@@ -383,6 +383,11 @@
   .flowline--slow{animation-duration:2.2s}
   @keyframes flow{to{stroke-dashoffset:-32}}
   @media(prefers-reduced-motion:reduce){.flowline{animation:none!important}}
+  /* 다크 테마에서는 무료 OSM 타일을 CSS로 반전해 다크 지도로 보여줍니다 */
+  #routeMap .leaflet-tile-pane{transition:filter .3s ease}
+  html[data-theme="dark"] #routeMap .leaflet-tile-pane{
+    filter:invert(1) hue-rotate(180deg) brightness(.92) contrast(.92) saturate(.7);
+  }
   .pp__kind{display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:750;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
   .pp__no{
     min-width:17px;height:17px;border-radius:50%;display:inline-grid;place-items:center;padding:0 3px;
@@ -713,8 +718,7 @@
   });
 
   /* ── 동선 지도 (Leaflet · API 키 없이 동작) ── */
-  var TILE_DARK = "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png";
-  var TILE_LIGHT = "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png";
+  var TILE_URL = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
   var CAT_COLOR = { stay:"#f59e0b", venue:"#818cf8", move:"#94a3b8", sight:"#2dd4bf", drink:"#f472b6", food:"#fb923c", wellness:"#a3e635" };
   var CAT_LABEL = { stay:"숙소", venue:"학회장", move:"이동", sight:"관광", drink:"바", food:"미식", wellness:"웰니스" };
 
@@ -759,7 +763,7 @@
       stops:[{id:"airport",t:"13:55"},{id:"hotel",t:"15:00"},{id:"pier2",t:"16:30"},{id:"bridge",t:"16:30"},{id:"zhangmen",t:"18:00"},{id:"loveriver",t:"19:30"}],
       tail:{ spot:"hotel", t:"21:30", label:"Pier No.1 루프탑" } },
     d2:{ label:"12/12 토", date:"12월 12일 토요일 · 학회 Day 1 & 콩그레스 디너",
-      note:"학회장에 머무는 시간이 길어 이동은 하루 두 번입니다", loop:true,
+      note:"낮에는 KEC에 머물고 저녁에만 움직입니다", loop:true,
       stops:[{id:"hotel",t:"07:30"},{id:"kec",t:"08:30"},{id:"maltail",t:"20:30"},{id:"massage",t:"23:00"}],
       alt:[{ from:"kec", label:"술자리 대신", items:[{id:"atman",t:"20:30"}] }] },
     d3:{ label:"12/13 일", date:"12월 13일 일요일 · 학회 Day 2 & 치진섬",
@@ -809,12 +813,10 @@
     '</div>';
   }
   function mapAddTiles(){
-    if (!mapObj) return;
-    if (mapTiles) mapObj.removeLayer(mapTiles);
-    var dark = root.getAttribute("data-theme") === "dark";
-    mapTiles = L.tileLayer(dark ? TILE_DARK : TILE_LIGHT, {
-      maxZoom:19, subdomains:"abcd", detectRetina:true,
-      attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>'
+    if (!mapObj || mapTiles) return;
+    mapTiles = L.tileLayer(TILE_URL, {
+      maxZoom:19,
+      attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
     });
     mapTiles.addTo(mapObj);
   }
@@ -890,7 +892,7 @@
         day.stops.forEach(function(st, i){
           var s = SPOTS[st.id];
           var home = st.id === "hotel";
-          var m = L.marker(s.ll, { icon: pinIcon(home ? "숙" : String(i + 1), home ? "pin--home" : "", 28), title:s.name, zIndexOffset: home ? 600 : 400 });
+          var m = L.marker(s.ll, { icon: pinIcon(String(i + 1), home ? "pin--home" : "", 28), title:s.name, zIndexOffset: home ? 600 : 400 });
           m.bindPopup(popupHtml(st.id, i + 1, st.t), { maxWidth:280, spotId:st.id });
           m.addTo(mapGroup);
           mapMarkers[st.id] = m;
