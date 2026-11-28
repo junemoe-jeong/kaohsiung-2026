@@ -479,6 +479,41 @@
   .pp__link{display:inline-block;margin-top:8px;font-size:11.5px;font-weight:700;text-decoration:none;color:var(--accent)}
   .pp__link:hover{text-decoration:underline}
 
+  /* ── 숙소 상세 카드 ── */
+  .hotel{padding:17px 16px 15px;margin-top:14px}
+  .hotel__head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .hotel__kick{font-size:10.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
+  .hotel h2{margin:6px 0 0;font-size:17.5px;font-weight:780;letter-spacing:-.025em;line-height:1.35}
+  .hotel__en{margin:3px 0 0;font-size:12px;color:var(--muted)}
+  .hotel__badge{font-size:11.5px;font-weight:750;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:5px 10px;white-space:nowrap}
+  .hotel__taxi{margin:13px 0 0;padding:13px 14px 12px;border-radius:var(--r-md);border:1px solid var(--line);background:var(--card-2)}
+  .hotel__taxi-k{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .hotel__cn{margin:7px 0 0;font-size:19px;font-weight:800;letter-spacing:.01em;line-height:1.35}
+  .hotel__cn-addr{margin:1px 0 0;font-size:17px;font-weight:800;letter-spacing:.02em;line-height:1.4;color:var(--accent)}
+  .hotel__say{margin:7px 0 0;font-size:12.3px;color:var(--muted);line-height:1.5}
+  .hotel__btns{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}
+  .hotel__btns .btn{padding:8px 11px;font-size:12px}
+  .hotel h3{margin:17px 0 0;font-size:10.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+  .hotel__facts{margin:7px 0 0;padding:0;display:grid;gap:0}
+  .hotel__facts > div{display:grid;grid-template-columns:72px minmax(0,1fr);gap:11px;padding:8px 0;border-top:1px dashed var(--line)}
+  .hotel__facts > div:first-child{border-top:0;padding-top:4px}
+  .hotel__facts dt{font-size:10.8px;font-weight:750;color:var(--muted);letter-spacing:.01em;padding-top:2px;white-space:nowrap}
+  .hotel__facts dd{margin:0;font-size:13.2px;line-height:1.55}
+  .hotel__facts dd b{font-weight:700}
+  .hotel__facts dd span{color:var(--muted)}
+  .hotel__facts a{color:var(--accent);text-decoration:none;font-variant-numeric:tabular-nums}
+  .hotel__tip{margin:13px 0 0;padding:10px 12px;border-radius:var(--r-sm);border-left:3px solid var(--sun);background:linear-gradient(90deg,var(--sun-soft),transparent);font-size:12.4px;color:var(--muted);line-height:1.55}
+  .hotel__tip b{display:block;font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--sun);margin-bottom:3px}
+  .hotel__src{margin:10px 0 0;font-size:11px;color:var(--muted);opacity:.8;line-height:1.5}
+  .hotel__big{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:30px 18px calc(30px + env(safe-area-inset-bottom));background:var(--bg);text-align:center}
+  .hotel__big[hidden]{display:none}
+  .hotel__big-x{position:absolute;top:calc(14px + env(safe-area-inset-top));right:16px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:15px;line-height:1;display:grid;place-items:center}
+  .hotel__big-k{margin:0;font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+  .hotel__big-cn{margin:0;font-size:25px;font-weight:800;line-height:1.35;letter-spacing:.01em}
+  .hotel__big-addr{margin:0;font-size:33px;font-weight:850;line-height:1.38;letter-spacing:.02em;color:var(--accent)}
+  .hotel__big-en{margin:4px 0 0;font-size:12px;color:var(--muted)}
+  @media(max-width:400px){.hotel__big-cn{font-size:21px}.hotel__big-addr{font-size:27px}.hotel__cn{font-size:17.5px}.hotel__cn-addr{font-size:16px}}
+
   /* ── tab bar ── */
   .tabbar{
     position:fixed;z-index:40;left:50%;transform:translateX(-50%);
@@ -603,7 +638,7 @@
           학회장
         </div>
         <strong>가오슝 전람관 · KEC</strong>
-        <p>첸전구 청궁2로 39 · 호텔에서 우버 약 6–8분</p>
+        <p>첸전구 청궁2로 39 · 호텔에서 우버 약 10분</p>
         <a class="link" href="https://www.google.com/maps/search/?api=1&query=Kaohsiung%20Exhibition%20Center" target="_blank" rel="noopener">지도 열기 ↗</a>
       </article>
       <article class="card info">
@@ -615,6 +650,71 @@
         <p>낮 24–26°C / 밤 17–18°C · 일교차가 커 얇은 겉옷 필수</p>
       </article>
     </div>
+
+    <article class="card hotel" id="hotelCard" aria-labelledby="hotelTitle">
+      <div class="hotel__head">
+        <div>
+          <span class="hotel__kick">숙소 안내 · 12/11–12/14 · 3박</span>
+          <h2 id="hotelTitle">🏨 호텔 인디고 가오슝 센트럴파크</h2>
+          <p class="hotel__en">Hotel Indigo Kaohsiung Central Park · IHG · 15층 129실 · 중앙공원 바로 앞</p>
+        </div>
+        <span class="hotel__badge">1인 1실 · 3객실 · 조식 포함</span>
+      </div>
+
+      <div class="hotel__taxi">
+        <div class="hotel__taxi-k">택시 기사님께 보여주세요</div>
+        <p class="hotel__cn" lang="zh-Hant">高雄中央公園英迪格酒店</p>
+        <p class="hotel__cn-addr" lang="zh-Hant">高雄市新興區中山一路4號</p>
+        <p class="hotel__say">말로 할 때는 <span lang="zh-Hant">「請載我到中山一路4號的英迪格酒店」</span> — “중산1로 4호 인디고 호텔로 가 주세요”</p>
+        <div class="hotel__btns">
+          <button class="btn" id="addrCopy" type="button" data-copy="高雄市新興區中山一路4號">중문 주소 복사</button>
+          <button class="btn" id="addrZoom" type="button" aria-controls="addrBig" aria-expanded="false">크게 보기</button>
+          <a class="btn btn--primary" href="https://maps.google.com/?cid=15912638712360106336" target="_blank" rel="noopener">구글맵 ↗</a>
+        </div>
+      </div>
+
+      <h3>숙박 정보</h3>
+      <dl class="hotel__facts">
+        <div><dt>체크인</dt><dd>15:00 이후 <span>· 프런트에서 여권 제시</span></dd></div>
+        <div><dt>체크아웃</dt><dd>12:00 이전 <span>· 12/14엔 짐을 프런트에 맡기고 점심 뒤 출발</span></dd></div>
+        <div><dt>조식</dt><dd>2F <b>Wok on the Park</b> · 06:30–10:00 (라스트오더 09:30) <span>· 3박 모두 포함</span></dd></div>
+        <div><dt>프런트</dt><dd><a href="tel:+88672721888">+886-7-272-1888</a> <span>· 영어·중국어</span></dd></div>
+        <div><dt>와이파이</dt><dd><b>Hotel Indigo</b> <span>· 객실·로비 무료, 비밀번호는 체크인 때 안내(영문 성+8888)</span></dd></div>
+        <div><dt>전원</dt><dd>110V · A/B형 콘센트 <span>· 어댑터 지참(휴대폰 충전기는 100–240V 겸용이면 어댑터만)</span></dd></div>
+      </dl>
+
+      <h3>객실</h3>
+      <dl class="hotel__facts">
+        <div><dt>구성</dt><dd>1인 1실 · 3객실 <span>· 고층·조용한 쪽·인접 객실로 요청</span></dd></div>
+        <div><dt>비품</dt><dd>Nespresso 머신 · 무료 미니바·생수 · Sealy 침구(베개 7종) · TOTO 비데 · 블루투스 스피커 · 전 객실 금연</dd></div>
+        <div><dt>어메니티</dt><dd>욕실 어메니티 · 슬리퍼 · 가운 · 객실 금고 · 49인치 TV(휴대폰 캐스팅, HDMI 어댑터는 프런트 대여)</dd></div>
+      </dl>
+
+      <h3>시설</h3>
+      <dl class="hotel__facts">
+        <div><dt>피트니스</dt><dd>3F · 24시간 <span>· 객실 키카드로 출입, 러닝머신·바이크·일립티컬·프리웨이트</span></dd></div>
+        <div><dt>루프탑 바</dt><dd>RF <b>Pier No.1</b> · 일–목 18:30–23:30 / 금·토 18:30–01:30</dd></div>
+        <div><dt>카페</dt><dd>1F <b>CRAFT</b> · 08:00–21:00 <span>· 커피·브런치·가벼운 식사</span></dd></div>
+      </dl>
+
+      <h3>오는 길 · 도보권</h3>
+      <dl class="hotel__facts">
+        <div><dt>공항 → 호텔</dt><dd>MRT 레드라인 직통 6정거장 → <b>중앙공원역 2번 출구</b> 도보 1–3분 <span>· 약 16분 · NT$30</span></dd></div>
+        <div><dt>택시·우버</dt><dd>공항에서 약 20–25분(8.9km) <span>· 호텔 → KEC은 약 10분(3.7km)</span></dd></div>
+        <div><dt>걸어서</dt><dd>중앙공원 바로 앞 · 7-Eleven 4분(200m) · 신줴장 상권 4분(300m)</dd></div>
+      </dl>
+
+      <p class="hotel__tip"><b>도착일 팁</b>금요일 17:30–19:00, 1F 로비에서 무료 웰컴 드링크(Social Hour)가 있습니다 — 체크인 뒤 바로 들를 수 있습니다. 평일만 운영합니다.</p>
+      <p class="hotel__src">호텔 공식 사이트·IHG 페이지에서 2026-11-28 확인 · 운영시간은 현장에서 한 번 더 확인하세요.</p>
+
+      <div class="hotel__big" id="addrBig" role="dialog" aria-modal="true" aria-label="호텔 주소 크게 보기" hidden>
+        <button class="hotel__big-x" id="addrBigX" type="button" aria-label="닫기">✕</button>
+        <p class="hotel__big-k">택시 기사님께 보여주세요</p>
+        <p class="hotel__big-cn" lang="zh-Hant">高雄中央公園英迪格酒店</p>
+        <p class="hotel__big-addr" lang="zh-Hant">高雄市新興區中山一路4號</p>
+        <p class="hotel__big-en">Hotel Indigo Kaohsiung Central Park</p>
+      </div>
+    </article>
 
     <section class="card mapcard" aria-labelledby="mapTitle">
       <div class="maphead">
@@ -657,7 +757,7 @@
         <div class="day__ttl"><b>학회 Day 1 &amp; 콩그레스 디너</b><span>12월 12일 토요일 · KEC</span></div>
       </div>
       <ul class="tl">
-        <li><time>07:30</time><div class="ev"><b>호텔 조식</b><small>학회장까지 우버 6–8분, 08:30 접수 시작</small></div></li>
+        <li><time>07:30</time><div class="ev"><b>호텔 조식</b><small>학회장까지 우버 약 10분, 08:30 접수 시작</small></div></li>
         <li><time>08:30</time><div class="ev"><b>KEC 도착 · 접수</b><small>등록 데스크에서 배지 수령</small></div></li>
         <li><time>09:00</time><div class="ev ev--star"><b>AiCVS · AiCVIM Day 1</b><small>09:00–17:00 · 상세는 ‘강의표’ 탭</small></div></li>
         <li><time>18:30</time><div class="ev ev--star"><b>콩그레스 디너</b><small>학회 공식 · 호텔 밖</small></div></li>
@@ -805,6 +905,32 @@
     }
   });
 
+  /* ── 숙소 카드: 중문 주소 복사 · 크게 보기 ── */
+  var addrCopyBtn = document.getElementById("addrCopy");
+  if (addrCopyBtn){
+    addrCopyBtn.addEventListener("click", function(){
+      var txt = addrCopyBtn.getAttribute("data-copy") || "";
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(txt).then(function(){ toast("중문 주소를 복사했어요"); },
+          function(){ toast("주소를 길게 눌러 복사해 주세요"); });
+      } else {
+        toast("주소를 길게 눌러 복사해 주세요");
+      }
+    });
+  }
+  var addrBigEl = document.getElementById("addrBig");
+  var addrZoomBtn = document.getElementById("addrZoom");
+  function showAddrBig(on){
+    if (!addrBigEl) return;
+    addrBigEl.hidden = !on;
+    if (addrZoomBtn) addrZoomBtn.setAttribute("aria-expanded", on ? "true" : "false");
+    document.body.style.overflow = on ? "hidden" : "";
+  }
+  if (addrZoomBtn) addrZoomBtn.addEventListener("click", function(){ showAddrBig(true); });
+  var addrBigX = document.getElementById("addrBigX");
+  if (addrBigX) addrBigX.addEventListener("click", function(){ showAddrBig(false); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") showAddrBig(false); });
+
   /* ── tabs ── */
   var TABS = ["schedule","todo","program","check","gifts"];
   function showTab(name, push){
@@ -836,7 +962,7 @@
     hotel:{ name:"호텔 인디고 가오슝 센트럴파크", short:"호텔", kind:"확정 · 숙소", cat:"stay", ll:[22.624491,120.301423],
       addr:"신싱구 중산1로 4호 · MRT 중앙공원역 도보권", memo:"3박 숙소 · 도보권에 식당·백화점·이자카야가 모여 있습니다" },
     kec:{ name:"가오슝 전람관 (KEC)", short:"KEC", kind:"확정 · 학회장", cat:"venue", ll:[22.607874,120.298332],
-      addr:"첸전구 청궁2로 39", memo:"AiCVS · AiCVIM 2026 · 호텔에서 우버 6–8분" },
+      addr:"첸전구 청궁2로 39", memo:"AiCVS · AiCVIM 2026 · 호텔에서 우버 약 10분" },
 
     /* ── 아래는 모두 아직 정하지 않은 후보 (회색 점) ── */
     jiusang:{ name:"九桑居酒屋", short:"九桑", kind:"후보 · 이자카야", cat:"food", cand:true, ll:[22.6226232,120.3043988],
