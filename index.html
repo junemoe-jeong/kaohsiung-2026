@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="가오슝 2026">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d9488'/%3E%3Cpath d='M14 40c6-14 10-20 18-20s12 6 18 20' fill='none' stroke='%23ecfeff' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='46' r='4' fill='%23fdba74'/%3E%3C/svg%3E">
-<meta name="description" content="2026 가오슝 AiCVS & AiCVIM 학회 출장 동행 가이드 — 확정 일정과 동선 지도, 할 일 목록, 강의 시간표, 선물 추천, 출국 전 체크리스트.">
+<meta name="description" content="2026 가오슝 AiCVS & AiCVIM 학회 출장 동행 가이드 — 확정 일정과 동선 지도, 숙소 안내, 할 일 목록, 강의 시간표, 선물 추천, 출국 전 체크리스트.">
 <title>가오슝 2026 · 출장 동행 가이드</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <style>
@@ -138,6 +138,8 @@
     padding:5px 0;
   }
   .info a.link:hover{text-decoration:underline}
+  .info__row{display:flex;flex-wrap:wrap;align-items:center;gap:2px 16px;margin-top:6px}
+  .info__row a.link{margin-top:0}
 
   /* ── meaning ── */
   .meaning{
@@ -481,6 +483,7 @@
 
   /* ── 숙소 상세 카드 ── */
   .hotel{padding:17px 16px 15px;margin-top:14px}
+  #panel-hotel .hotel{margin-top:0}
   .hotel__head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
   .hotel__kick{font-size:10.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
   .hotel h2{margin:6px 0 0;font-size:17.5px;font-weight:780;letter-spacing:-.025em;line-height:1.35}
@@ -518,20 +521,21 @@
   .tabbar{
     position:fixed;z-index:40;left:50%;transform:translateX(-50%);
     bottom:calc(14px + env(safe-area-inset-bottom));
-    width:min(540px,calc(100% - 24px));
-    display:grid;grid-template-columns:repeat(6,1fr);gap:2px;padding:6px;
+    width:min(560px,calc(100% - 20px));
+    display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;padding:6px 5px;
     background:var(--bar);border:1px solid var(--bar-line);border-radius:22px;
     backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);
     box-shadow:0 18px 40px -24px rgba(0,0,0,.55);
   }
   .tabbar button{
-    border:0;background:transparent;border-radius:16px;padding:8px 2px 7px;
+    border:0;background:transparent;border-radius:14px;padding:8px 1px 7px;min-width:0;
     display:flex;flex-direction:column;align-items:center;gap:3px;
-    font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:-.01em;
+    font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:-.02em;white-space:nowrap;
     transition:.2s;-webkit-tap-highlight-color:transparent;
   }
-  @media(max-width:390px){.tabbar button{font-size:10px;padding:7px 1px 6px}.tabbar button svg{width:20px;height:20px}}
-  .tabbar button svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .tabbar button svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+  @media(max-width:430px){.tabbar button{font-size:10px;padding:7px 0 6px;letter-spacing:-.035em}.tabbar button svg{width:20px;height:20px}}
+  @media(max-width:360px){.tabbar{gap:0;padding:6px 4px}.tabbar button{font-size:9px;padding:6px 0 5px;letter-spacing:-.045em}.tabbar button svg{width:18px;height:18px}}
   .tabbar button[aria-selected="true"]{color:var(--accent)}
   html[data-theme="dark"] .tabbar button[aria-selected="true"]{color:var(--accent);background:rgba(45,212,191,.1)}
   html[data-theme="light"] .tabbar button[aria-selected="true"]{background:rgba(13,148,136,.09)}
@@ -630,7 +634,10 @@
         </div>
         <strong>호텔 인디고 가오슝 센트럴파크</strong>
         <p>MRT 중앙공원역 2번 출구 도보권 · 신싱구 중심(도보권 식당·백화점)</p>
-        <a class="link" href="https://www.google.com/maps/search/?api=1&query=Hotel%20Indigo%20Kaohsiung%20Central%20Park" target="_blank" rel="noopener">지도 열기 ↗</a>
+        <div class="info__row">
+          <a class="link" href="#hotel" data-goto="hotel">숙소 안내 자세히 →</a>
+          <a class="link" href="https://www.google.com/maps/search/?api=1&query=Hotel%20Indigo%20Kaohsiung%20Central%20Park" target="_blank" rel="noopener">지도 열기 ↗</a>
+        </div>
       </article>
       <article class="card info">
         <div class="info__top">
@@ -650,63 +657,6 @@
         <p>낮 24–26°C / 밤 17–18°C · 일교차가 커 얇은 겉옷 필수</p>
       </article>
     </div>
-
-    <article class="card hotel" id="hotelCard" aria-labelledby="hotelTitle">
-      <div class="hotel__head">
-        <div>
-          <span class="hotel__kick">숙소 안내 · 12/11–12/14 · 3박</span>
-          <h2 id="hotelTitle">🏨 호텔 인디고 가오슝 센트럴파크</h2>
-          <p class="hotel__en">Hotel Indigo Kaohsiung Central Park · IHG · 15층 129실 · 중앙공원 바로 앞</p>
-        </div>
-        <span class="hotel__badge">1인 1실 · 3객실 · 조식 포함</span>
-      </div>
-
-      <div class="hotel__taxi">
-        <div class="hotel__taxi-k">택시 기사님께 보여주세요</div>
-        <p class="hotel__cn" lang="zh-Hant">高雄中央公園英迪格酒店</p>
-        <p class="hotel__cn-addr" lang="zh-Hant">高雄市新興區中山一路4號</p>
-        <p class="hotel__say">말로 할 때는 <span lang="zh-Hant">「請載我到中山一路4號的英迪格酒店」</span> — “중산1로 4호 인디고 호텔로 가 주세요”</p>
-        <div class="hotel__btns">
-          <button class="btn" id="addrCopy" type="button" data-copy="高雄市新興區中山一路4號">중문 주소 복사</button>
-          <button class="btn" id="addrZoom" type="button" aria-controls="addrBig" aria-expanded="false">크게 보기</button>
-          <a class="btn btn--primary" href="https://maps.google.com/?cid=15912638712360106336" target="_blank" rel="noopener">구글맵 ↗</a>
-        </div>
-      </div>
-
-      <h3>숙박 정보</h3>
-      <dl class="hotel__facts">
-        <div><dt>체크인</dt><dd>15:00 이후 <span>· 프런트에서 여권 제시</span></dd></div>
-        <div><dt>체크아웃</dt><dd>12:00 이전 <span>· 12/14엔 짐을 프런트에 맡기고 점심 뒤 출발</span></dd></div>
-        <div><dt>조식</dt><dd>2F <b>Wok on the Park</b> · 06:30–10:00 (라스트오더 09:30) <span>· 3박 모두 포함</span></dd></div>
-        <div><dt>프런트</dt><dd><a href="tel:+88672721888">+886-7-272-1888</a> <span>· 영어·중국어</span></dd></div>
-        <div><dt>와이파이</dt><dd><b>Hotel Indigo</b> <span>· 객실·로비 무료, 비밀번호는 체크인 때 안내(영문 성+8888)</span></dd></div>
-        <div><dt>전원</dt><dd>110V · A/B형 콘센트 <span>· 어댑터 지참(휴대폰 충전기는 100–240V 겸용이면 어댑터만)</span></dd></div>
-      </dl>
-
-      <h3>객실</h3>
-      <dl class="hotel__facts">
-        <div><dt>구성</dt><dd>1인 1실 · 3객실 <span>· 고층·조용한 쪽·인접 객실로 요청</span></dd></div>
-        <div><dt>비품</dt><dd>Nespresso 머신 · 무료 미니바·생수 · Sealy 침구(베개 7종) · TOTO 비데 · 블루투스 스피커 · 전 객실 금연</dd></div>
-        <div><dt>어메니티</dt><dd>욕실 어메니티 · 슬리퍼 · 가운 · 객실 금고 · 49인치 TV(휴대폰 캐스팅, HDMI 어댑터는 프런트 대여)</dd></div>
-      </dl>
-
-      <h3>시설</h3>
-      <dl class="hotel__facts">
-        <div><dt>피트니스</dt><dd>3F · 24시간 <span>· 객실 키카드로 출입, 러닝머신·바이크·일립티컬·프리웨이트</span></dd></div>
-        <div><dt>루프탑 바</dt><dd>RF <b>Pier No.1</b> · 일–목 18:30–23:30 / 금·토 18:30–01:30</dd></div>
-        <div><dt>카페</dt><dd>1F <b>CRAFT</b> · 08:00–21:00 <span>· 커피·브런치·가벼운 식사</span></dd></div>
-      </dl>
-
-      <h3>오는 길 · 도보권</h3>
-      <dl class="hotel__facts">
-        <div><dt>공항 → 호텔</dt><dd>MRT 레드라인 직통 6정거장 → <b>중앙공원역 2번 출구</b> 도보 1–3분 <span>· 약 16분 · NT$30</span></dd></div>
-        <div><dt>택시·우버</dt><dd>공항에서 약 20–25분(8.9km) <span>· 호텔 → KEC은 약 10분(3.7km)</span></dd></div>
-        <div><dt>걸어서</dt><dd>중앙공원 바로 앞 · 7-Eleven 4분(200m) · 신줴장 상권 4분(300m)</dd></div>
-      </dl>
-
-      <p class="hotel__tip"><b>도착일 팁</b>금요일 17:30–19:00, 1F 로비에서 무료 웰컴 드링크(Social Hour)가 있습니다 — 체크인 뒤 바로 들를 수 있습니다. 평일만 운영합니다.</p>
-      <p class="hotel__src">호텔 공식 사이트·IHG 페이지에서 2026-11-28 확인 · 운영시간은 현장에서 한 번 더 확인하세요.</p>
-    </article>
 
     <section class="card mapcard" aria-labelledby="mapTitle">
       <div class="maphead">
@@ -784,6 +734,67 @@
     </article>
   </section>
 
+  <!-- ───────── 숙소 ───────── -->
+  <section class="panel" id="panel-hotel" role="tabpanel" aria-labelledby="tab-hotel" hidden>
+    <p class="note note--lead">이번 출장 3박 숙소입니다 — 택시 기사님께 보여줄 중문 주소, 체크인·조식·객실·시설, 공항과 학회장에서 오는 길을 한곳에 모았습니다.</p>
+    <article class="card hotel" id="hotelCard" aria-labelledby="hotelTitle">
+      <div class="hotel__head">
+        <div>
+          <span class="hotel__kick">숙소 안내 · 12/11–12/14 · 3박</span>
+          <h2 id="hotelTitle">🏨 호텔 인디고 가오슝 센트럴파크</h2>
+          <p class="hotel__en">Hotel Indigo Kaohsiung Central Park · IHG · 15층 129실 · 중앙공원 바로 앞</p>
+        </div>
+        <span class="hotel__badge">1인 1실 · 3객실 · 조식 포함</span>
+      </div>
+
+      <div class="hotel__taxi">
+        <div class="hotel__taxi-k">택시 기사님께 보여주세요</div>
+        <p class="hotel__cn" lang="zh-Hant">高雄中央公園英迪格酒店</p>
+        <p class="hotel__cn-addr" lang="zh-Hant">高雄市新興區中山一路4號</p>
+        <p class="hotel__say">말로 할 때는 <span lang="zh-Hant">「請載我到中山一路4號的英迪格酒店」</span> — “중산1로 4호 인디고 호텔로 가 주세요”</p>
+        <div class="hotel__btns">
+          <button class="btn" id="addrCopy" type="button" data-copy="高雄市新興區中山一路4號">중문 주소 복사</button>
+          <button class="btn" id="addrZoom" type="button" aria-controls="addrBig" aria-expanded="false">크게 보기</button>
+          <a class="btn btn--primary" href="https://maps.google.com/?cid=15912638712360106336" target="_blank" rel="noopener">구글맵 ↗</a>
+        </div>
+      </div>
+
+      <h3>숙박 정보</h3>
+      <dl class="hotel__facts">
+        <div><dt>체크인</dt><dd>15:00 이후 <span>· 프런트에서 여권 제시</span></dd></div>
+        <div><dt>체크아웃</dt><dd>12:00 이전 <span>· 12/14엔 짐을 프런트에 맡기고 점심 뒤 출발</span></dd></div>
+        <div><dt>조식</dt><dd>2F <b>Wok on the Park</b> · 06:30–10:00 (라스트오더 09:30) <span>· 3박 모두 포함</span></dd></div>
+        <div><dt>프런트</dt><dd><a href="tel:+88672721888">+886-7-272-1888</a> <span>· 영어·중국어</span></dd></div>
+        <div><dt>와이파이</dt><dd><b>Hotel Indigo</b> <span>· 객실·로비 무료, 비밀번호는 체크인 때 안내(영문 성+8888)</span></dd></div>
+        <div><dt>전원</dt><dd>110V · A/B형 콘센트 <span>· 어댑터 지참(휴대폰 충전기는 100–240V 겸용이면 어댑터만)</span></dd></div>
+      </dl>
+
+      <h3>객실</h3>
+      <dl class="hotel__facts">
+        <div><dt>구성</dt><dd>1인 1실 · 3객실 <span>· 고층·조용한 쪽·인접 객실로 요청</span></dd></div>
+        <div><dt>비품</dt><dd>Nespresso 머신 · 무료 미니바·생수 · Sealy 침구(베개 7종) · TOTO 비데 · 블루투스 스피커 · 전 객실 금연</dd></div>
+        <div><dt>어메니티</dt><dd>욕실 어메니티 · 슬리퍼 · 가운 · 객실 금고 · 49인치 TV(휴대폰 캐스팅, HDMI 어댑터는 프런트 대여)</dd></div>
+      </dl>
+
+      <h3>시설</h3>
+      <dl class="hotel__facts">
+        <div><dt>피트니스</dt><dd>3F · 24시간 <span>· 객실 키카드로 출입, 러닝머신·바이크·일립티컬·프리웨이트</span></dd></div>
+        <div><dt>루프탑 바</dt><dd>RF <b>Pier No.1</b> · 일–목 18:30–23:30 / 금·토 18:30–01:30</dd></div>
+        <div><dt>카페</dt><dd>1F <b>CRAFT</b> · 08:00–21:00 <span>· 커피·브런치·가벼운 식사</span></dd></div>
+      </dl>
+
+      <h3>오는 길 · 도보권</h3>
+      <dl class="hotel__facts">
+        <div><dt>공항 → 호텔</dt><dd>MRT 레드라인 직통 6정거장 → <b>중앙공원역 2번 출구</b> 도보 1–3분 <span>· 약 16분 · NT$30</span></dd></div>
+        <div><dt>택시·우버</dt><dd>공항에서 약 20–25분(8.9km) <span>· 호텔 → KEC은 약 10분(3.7km)</span></dd></div>
+        <div><dt>걸어서</dt><dd>중앙공원 바로 앞 · 7-Eleven 4분(200m) · 신줴장 상권 4분(300m)</dd></div>
+      </dl>
+
+      <p class="hotel__tip"><b>도착일 팁</b>금요일 17:30–19:00, 1F 로비에서 무료 웰컴 드링크(Social Hour)가 있습니다 — 체크인 뒤 바로 들를 수 있습니다. 평일만 운영합니다.</p>
+      <p class="hotel__src">호텔 공식 사이트·IHG 페이지에서 2026-11-28 확인 · 운영시간은 현장에서 한 번 더 확인하세요.</p>
+    </article>
+  </section>
+
   <!-- ───────── 할 일 ───────── -->
   <section class="panel" id="panel-todo" role="tabpanel" aria-labelledby="tab-todo" hidden>
     <p class="note note--lead">관광지에서 <b>무엇을 먹고·마시고·보고·살 수 있는지</b>를 붙여 두었습니다 — 언제 할지는 현지에서 셋이 정하고, 하고 싶은 곳만 체크해 고르면 됩니다. 장소마다 구글맵 링크가 있습니다.</p>
@@ -838,6 +849,9 @@
 <nav class="tabbar" role="tablist" aria-label="화면 전환">
   <button id="tab-schedule" role="tab" data-tab="schedule" aria-selected="true" aria-controls="panel-schedule">
     <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>일정
+  </button>
+  <button id="tab-hotel" role="tab" data-tab="hotel" aria-selected="false" aria-controls="panel-hotel">
+    <svg viewBox="0 0 24 24"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/><path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><path d="M12 4v6"/><path d="M2 18h20"/></svg>숙소
   </button>
   <button id="tab-todo" role="tab" data-tab="todo" aria-selected="false" aria-controls="panel-todo">
     <svg viewBox="0 0 24 24"><path d="M4 6h10M4 12h10M4 18h7"/><path d="M17 15l2 2 3.5-3.5"/></svg>할 일
@@ -932,7 +946,7 @@
   document.addEventListener("keydown", function(e){ if (e.key === "Escape") showAddrBig(false); });
 
   /* ── tabs ── */
-  var TABS = ["schedule","todo","program","check","gifts"];
+  var TABS = ["schedule","hotel","todo","program","check","gifts"];
   function showTab(name, push){
     if (TABS.indexOf(name) < 0) name = "schedule";
     TABS.forEach(function(t){
@@ -948,6 +962,12 @@
   }
   TABS.forEach(function(t){
     document.getElementById("tab-" + t).addEventListener("click", function(){ showTab(t, true); });
+  });
+  document.addEventListener("click", function(e){
+    var go = e.target.closest ? e.target.closest("[data-goto]") : null;
+    if (!go) return;
+    e.preventDefault();
+    showTab(go.getAttribute("data-goto"), true);
   });
 
   /* ── 동선 지도 (Leaflet · API 키 없이 동작) ── */
