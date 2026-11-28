@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="가오슝 2026">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d9488'/%3E%3Cpath d='M14 40c6-14 10-20 18-20s12 6 18 20' fill='none' stroke='%23ecfeff' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='46' r='4' fill='%23fdba74'/%3E%3C/svg%3E">
-<meta name="description" content="2026 가오슝 AiCVS & AiCVIM 학회 출장 동행 가이드 — 확정 일정과 동선 지도, 할 일 목록, 강의 시간표, 맛집·바, 선물 추천, 출국 전 체크리스트.">
+<meta name="description" content="2026 가오슝 AiCVS & AiCVIM 학회 출장 동행 가이드 — 확정 일정과 동선 지도, 할 일 목록, 강의 시간표, 선물 추천, 출국 전 체크리스트.">
 <title>가오슝 2026 · 출장 동행 가이드</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <style>
@@ -695,6 +695,7 @@
   <!-- ───────── 할 일 ───────── -->
   <section class="panel" id="panel-todo" role="tabpanel" aria-labelledby="tab-todo" hidden>
     <p class="note note--lead">관광지에서 <b>무엇을 먹고·마시고·보고·살 수 있는지</b>를 붙여 두었습니다 — 언제 할지는 현지에서 셋이 정하고, 하고 싶은 곳만 체크해 고르면 됩니다. 장소마다 구글맵 링크가 있습니다.</p>
+    <div class="filters" id="todoFilters" role="group" aria-label="할 일 분류 필터"></div>
     <div class="card free"><span class="free__k">개인 자유시간</span><p>각자 알아서 (개인 일정).</p></div>
     <p class="todocount" id="todoCount">고른 곳 <b>0</b>곳 · 전체 <b>0</b>곳</p>
     <div id="todoGroups"></div>
@@ -710,13 +711,6 @@
     <div class="legend" id="legend"></div>
     <div id="program"></div>
     <p class="note">AiSVS 공식 프로그램표 기준이며, 출국 전 최종 변동 여부를 다시 확인합니다. 룸 번호(301A·302a·302b·303a·304a·304b)는 프로그램표 표기를 그대로 따랐습니다.</p>
-  </section>
-
-  <!-- ───────── 맛집·바·관광 ───────── -->
-  <section class="panel" id="panel-places" role="tabpanel" aria-labelledby="tab-places" hidden>
-    <div class="filters" id="filters" role="group" aria-label="카테고리 필터"></div>
-    <div class="places" id="places"></div>
-    <p class="note">예약 배지는 현지 사정에 따라 달라질 수 있습니다. 금·토 저녁 바는 미리 자리를 잡아 두는 편이 안전합니다.</p>
   </section>
 
   <!-- ───────── 선물 추천 ───────── -->
@@ -759,14 +753,11 @@
   <button id="tab-program" role="tab" data-tab="program" aria-selected="false" aria-controls="panel-program">
     <svg viewBox="0 0 24 24"><path d="M4 5h16v12H4z"/><path d="M4 17v3M20 17v3M9 9h6M9 12h4"/></svg>강의표
   </button>
-  <button id="tab-places" role="tab" data-tab="places" aria-selected="false" aria-controls="panel-places">
-    <svg viewBox="0 0 24 24"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>맛집·바
+  <button id="tab-check" role="tab" data-tab="check" aria-selected="false" aria-controls="panel-check">
+    <svg viewBox="0 0 24 24"><path d="M9 4h6a2 2 0 0 1 2 2v1h1a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1V6a2 2 0 0 1 2-2z"/><path d="M9 13.5l2 2 4-4"/></svg>체크리스트
   </button>
   <button id="tab-gifts" role="tab" data-tab="gifts" aria-selected="false" aria-controls="panel-gifts">
     <svg viewBox="0 0 24 24"><path d="M4 10h16v10H4z"/><path d="M4 10V7h16v3M12 7v13"/><path d="M12 7C10 7 8 6 8 4.5A1.5 1.5 0 0 1 10.5 3C11.6 3 12 4.6 12 7zM12 7c2 0 4-1 4-2.5A1.5 1.5 0 0 0 13.5 3C12.4 3 12 4.6 12 7z"/></svg>선물
-  </button>
-  <button id="tab-check" role="tab" data-tab="check" aria-selected="false" aria-controls="panel-check">
-    <svg viewBox="0 0 24 24"><path d="M9 4h6a2 2 0 0 1 2 2v1h1a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1V6a2 2 0 0 1 2-2z"/><path d="M9 13.5l2 2 4-4"/></svg>체크리스트
   </button>
 </nav>
 
@@ -815,7 +806,7 @@
   });
 
   /* ── tabs ── */
-  var TABS = ["schedule","todo","program","places","gifts","check"];
+  var TABS = ["schedule","todo","program","check","gifts"];
   function showTab(name, push){
     if (TABS.indexOf(name) < 0) name = "schedule";
     TABS.forEach(function(t){
@@ -1333,101 +1324,6 @@
   /* ── places ── */
   function gmap(q){ return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q); }
 
-  var PLACES = [
-    { cat:"bar", kind:"대화 · 이자카야", name:"九桑居酒屋", badge:["walk","도보 7분"],
-      desc:"호텔에서 가장 가까운 조용한 이자카야. 17:30–01:30, 평점 4.9 · 가격 보통 — 셋이 앉아 이야기하기 좋은 1순위.",
-      map:"Jiu Sang Izakaya Restaurant, Kaohsiung" },
-    { cat:"bar", kind:"대화 · 이자카야", name:"翔 SHOU 居酒屋", badge:["walk","도보 10분"],
-      desc:"목조 인테리어에 테이블 간격이 넓은 편. 18:00–01:00, 화 휴무 · 가격대는 조금 있는 편.",
-      map:"翔 SHOU 居酒屋 高雄" },
-    { cat:"bar", kind:"대화 · 이자카야", name:"容燒居酒屋 新興店", badge:["book","전화 확인"],
-      desc:"도보 16분 / 차 8분. 18:00–02:00, 평점 4.9(리뷰 2,193) — 자리가 넓은 대신 붐비는 편이라 미리 확인.",
-      map:"Rongshao Izakaya Kaohsiung Xinxing" },
-    { cat:"bar", kind:"바 · 로컬", name:"酉酒 yojo.bistro", badge:["walk","도보 12분"],
-      desc:"19:00–03:00, 일·월 휴무. 작은 로컬 바 — 12/12(토)에 열고 12/13(일)은 쉽니다.",
-      map:"酉酒.yojo.bistro 高雄" },
-    { cat:"bar", kind:"바 · 로컬", name:"貳拾壹克 21 Grams", badge:["walk","도보 14분"],
-      desc:"커피·바·셀렉트숍. 14:00–02:00 — 낮에 앉았다가 그대로 이어가기 좋습니다.",
-      map:"貳拾壹克 21 Grams 高雄" },
-    { cat:"outdoor", kind:"야외 · 바다", name:"치진섬 해산물 거리 & 등대", badge:["walk","페리 5분"],
-      desc:"구산 페리 5분. 해산물 거리에서 한 끼, 등대로 이어지는 바닷길 산책 — 경치 코스와 식사를 같이.",
-      map:"旗津 海產街" },
-    { cat:"outdoor", kind:"야외 · 항구", name:"보얼예술특구 & 대강교", badge:["walk","워크인"],
-      desc:"항구 창고를 개조한 예술구. 대강교에서 노을과 야경이 이어집니다 — 해 질 무렵이 좋습니다.",
-      map:"駁二藝術特區" },
-    { cat:"outdoor", kind:"야외 · 강변", name:"아이허강변 르차오 포차", badge:["walk","노천"],
-      desc:"강바람 맞으며 열炒와 맥주. 해 질 무렵부터 자리가 찹니다.",
-      map:"愛河 熱炒" },
-    { cat:"outdoor", kind:"야외 · 유람선", name:"아이허강 Love Boat 유람선", badge:["ticket","현장 발권"],
-      desc:"15:00–22:00 현장 발권. 짧게 강을 도는 야경 코스.",
-      map:"愛河 愛之船" },
-    { cat:"food", kind:"미식 · 야시장", name:"루이펑 야시장", badge:["walk","워크인"],
-      desc:"금·토·일 영업 / 월·수 휴무. 호텔에서 차 21분 — 시간이 남을 때.",
-      map:"瑞豐夜市" },
-    { cat:"food", kind:"미식 · 노포", name:"항원우육면", badge:["walk","도보 24분"],
-      desc:"10:30–20:00. 염청구 노포 우육면 — 귀국일 점심 후보.",
-      map:"港園牛肉麵" },
-    { cat:"food", kind:"미식 · 아침", name:"싱룽쥐 탕바오", badge:["walk","워크인"],
-      desc:"04:30–11:30, 월 휴무. 새벽·아침에 줄 서는 탕바오.",
-      map:"興隆居" },
-    { cat:"wellness", kind:"웰니스 · 마사지", name:"활력족 24시 발 마사지", badge:["book","예약 권장"],
-      desc:"학회 끝난 밤에 다리 풀기. 24시간 운영 — 개인 자유시간에.",
-      map:"高雄 24小時 腳底按摩" },
-    /* 시끄럽고 가격대 있는 곳 — 참고용으로만 남깁니다 */
-    { cat:"bar", kind:"바 · 루프탑", name:"Pier No.1 (호텔 15층)", badge:["walk","워크인 전용"],
-      desc:"호텔 루프탑이라 가장 편하지만 음악 소리가 크고 가격대가 있습니다 — 조용한 대화 자리로는 맞지 않아 이번 일정에서는 뺐습니다.",
-      map:"Pier No.1 Hotel Indigo Kaohsiung" },
-    { cat:"bar", kind:"바 · 싱글몰트", name:"Maltail", badge:["book","예약 권장"],
-      desc:"아시아 50 베스트 바. 금·토 저녁은 붐비고 가격대가 있습니다 — 이번 회의 자리에서는 뺐습니다.",
-      map:"Maltail 高雄", book:"https://inline.app/booking/maltail/maltail" },
-    { cat:"bar", kind:"바 · 위스키", name:"Atman Space (三千)", badge:["book","예약 권장"],
-      desc:"19:00–02:00, 도보 18분. 조용한 쪽이지만 1잔 가격대가 있습니다 — 후보에서 뺐습니다.",
-      map:"Atman Space 三千 高雄" },
-    { cat:"bar", kind:"바 · 크래프트비어", name:"장먼 브루잉 보얼점", badge:["walk","워크인"],
-      desc:"항구 앞 야외 좌석 크래프트비어. 보얼 쪽으로 나들이할 때 묶기 좋습니다.",
-      map:"掌門精釀 駁二" }
-  ];
-
-  var CATS = [
-    { id:"all", label:"전체" },
-    { id:"outdoor", label:"야외 · 바다" },
-    { id:"bar", label:"바" },
-    { id:"food", label:"미식" },
-    { id:"wellness", label:"웰니스" }
-  ];
-  var BADGE_CLASS = { walk:"b-walk", book:"b-book", ticket:"b-ticket" };
-
-  var filtersEl = document.getElementById("filters");
-  filtersEl.innerHTML = CATS.map(function(c, i){
-    return '<button aria-pressed="' + (i === 0) + '" data-cat="' + c.id + '">' + esc(c.label) + '</button>';
-  }).join("");
-
-  function renderPlaces(cat){
-    var list = PLACES.filter(function(p){ return cat === "all" || p.cat === cat; });
-    document.getElementById("places").innerHTML = list.map(function(p){
-      var badge = '<span class="badge ' + (BADGE_CLASS[p.badge[0]] || "b-walk") + '">' + esc(p.badge[1]) + '</span>';
-      var links = '<a class="btn btn--primary" href="' + gmap(p.map) + '" target="_blank" rel="noopener">' +
-        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>구글맵</a>';
-      if (p.book){
-        links += '<a class="btn" href="' + p.book + '" target="_blank" rel="noopener">예약하기 ↗</a>';
-      }
-      return '<article class="card place">' +
-        '<div class="place__top"><div><div class="kind">' + esc(p.kind) + '</div><h3>' + esc(p.name) + '</h3></div>' + badge + '</div>' +
-        '<p>' + esc(p.desc) + '</p>' +
-        '<div class="place__links">' + links + '</div>' +
-      '</article>';
-    }).join("");
-  }
-  renderPlaces("all");
-  filtersEl.addEventListener("click", function(e){
-    var btn = e.target.closest("button[data-cat]");
-    if (!btn) return;
-    filtersEl.querySelectorAll("button").forEach(function(b){
-      b.setAttribute("aria-pressed", b === btn ? "true" : "false");
-    });
-    renderPlaces(btn.dataset.cat);
-  });
-
   /* ── gifts (선택 사항) ── */
   var GIFTS = [
     { cat:"liquor", kind:"주류 · 싱글몰트", name:"카발란(Kavalan) 위스키", who:"본인 · 애주가",
@@ -1492,7 +1388,7 @@
   /* ── 할 일 목록 (시각 없이, 셋이 그때 정하는 후보) ── */
   var TODO_KEY = "kaohsiung2026:todo:v1";
   var TODO = [
-    { id:"meal", title:"셋이 함께 · 식사", sub:"7곳 · 뭘 먹는지·분위기·값까지", items:[
+    { id:"meal", title:"셋이 함께 · 식사", sub:"9곳 · 뭘 먹는지·분위기·값까지", items:[
       { id:"jiusang", name:"九桑居酒屋", meta:"도보 7분(0.5km) · 17:30–01:30 · 매일 · 평점 4.9",
         facts:[
           ["무엇을","자리에 앉으면 닭다리살 국물(土雞腿鍋)을 무료로 내고 리필도 됩니다. 안주는 蔥鹽牛舌 280元, 明太子飯糰 80元, 芥末莎莎鮮蚵 250~300元, 豬排三明治 220元, 明太子焗洋芋 200元, 모둠 사시미 420元, 초밥 2점 100~180元."],
@@ -1548,11 +1444,25 @@
           ["값","1인 350~600元"]
         ],
         tip:"12/12(토)는 21:30까지, 12/13(일)은 15:30까지만 합니다 — 일요일 저녁은 안 됩니다. 전화 07-334-1257.",
-        maps:[{ll:[22.6121019,120.3034935]}] }
+        maps:[{ll:[22.6121019,120.3034935]}] },
+      { id:"xinglongju", name:"興隆居 (아침 탕바오)", meta:"도보 19분(1.3km) · 04:30–11:30 · 월·화 휴무 · 평점 4.2(9,224)",
+        facts:[
+          ["무엇을","1954년부터 이어진 아침 노포. 탕바오(1개 20~30元대, 만두만 한 크기에 국물이 듭니다), 燒餅 25元, 事事如意燒餅 70元(번데기·계란·유조·채소까지 다 넣은 올인 버전), 燒餅+蔥蛋+酸菜 48元, 飯糰 30元, 鍋貼 5개 25元, 豆漿 22元·米漿 25元."],
+          ["분위기","줄이 두 갈래(탕바오 줄 / 빵 줄)로 나뉘고, 쟁반에 담아 계산하는 방식. 회전이 빨라 셋이 앉을 자리는 금방 납니다."],
+          ["값","1인 100~200元"]
+        ],
+        tip:"호텔 조식 대신 아침을 바꿔 볼 때. 12/13(일)은 영업하고 귀국일 12/14(월)은 휴무입니다. 전화 07-261-6787.",
+        maps:[{ll:[22.6303772,120.2936811]}] },
+      { id:"ruifeng", name:"루이펑 야시장 (瑞豐夜市)", meta:"차 21분(5.4km) · 17:00–24:00 · 월·수 휴무 · MRT 巨蛋站 1번 출구 2–5분",
+        facts:[
+          ["무엇을","天使雞排(두툼한 치킨커틀릿 100元), 曾氏福建炒麵(새우·오징어가 들어간 해륙 볶음면), 石記臭豆腐, 阿嬤ㄟ麻油雞飯(앉을 자리가 있는 곳), 火魂德國豬腳(금~일만), 文哥鮮奶麻糬(1개 15元), 木瓜牛奶 55~85元."],
+          ["분위기","포장마차 사이를 걷는 대만식 야시장. 셋이 각자 사서 나눠 먹기 좋고, 앉을 자리는 적습니다."],
+          ["값","1인 250~500元 (몇 접시 나눠 먹을 때)"]
+        ],
+        tip:"12/12(토)·12/13(일) 모두 영업(휴무는 월·수). 20:00~23:00이 가장 붐비니 18시 전후가 걷기 좋습니다.",
+        maps:[{ll:[22.6660714,120.2996278]}] }
     ]},
-    { id:"drink", title:"셋이 함께 · 술 한잔", sub:"5곳 · 주종·안주·조용한 정도",
-      note:"Pier No.1(호텔 15층)·Maltail·Atman Space — 시끄럽고 가격대가 있어 이번 회의 자리에서는 뺐습니다.",
-      items:[
+    { id:"drink", title:"셋이 함께 · 술 한잔", sub:"5곳 · 주종·안주·조용한 정도", items:[
       { id:"yojo", name:"酉酒 yojo.bistro", meta:"도보 12분(0.9km) · 19:00–03:00 · 일·월 휴무 · 평점 5.0",
         facts:[
           ["무엇을","칵테일과 와인, 안주는 소규모 비스트로 메뉴. 잔 단위 칵테일 위주로 고르면 됩니다."],
@@ -1751,7 +1661,8 @@
 
   var todoBox = document.getElementById("todoGroups");
   todoBox.innerHTML = TODO.map(function(g){
-    return '<div class="sec-h"><h2>' + esc(g.title) + '</h2><span>' + esc(g.sub) + '</span></div>' +
+    return '<section class="todo-g" data-cat="' + g.id + '">' +
+      '<div class="sec-h"><h2>' + esc(g.title) + '</h2><span>' + esc(g.sub) + '</span></div>' +
       '<ul class="todo">' + g.items.map(function(it){
         var id = g.id + "-" + it.id;
         var on = !!todoState[id];
@@ -1766,9 +1677,33 @@
             todoMapLinks(it) +
           '</div></li>';
       }).join("") + '</ul>' +
-      (g.note ? '<p class="note">' + esc(g.note) + '</p>' : '');
+      (g.note ? '<p class="note">' + esc(g.note) + '</p>' : '') +
+      '</section>';
   }).join("");
   todoUpdateCount();
+
+  var TODO_CATS = [
+    { id:"all", label:"전체" },
+    { id:"meal", label:"식사" },
+    { id:"drink", label:"술 한잔" },
+    { id:"walk", label:"경치" },
+    { id:"shop", label:"쇼핑" }
+  ];
+  var todoFiltersEl = document.getElementById("todoFilters");
+  todoFiltersEl.innerHTML = TODO_CATS.map(function(c, i){
+    return '<button aria-pressed="' + (i === 0) + '" data-cat="' + c.id + '">' + esc(c.label) + '</button>';
+  }).join("");
+  todoFiltersEl.addEventListener("click", function(e){
+    var btn = e.target.closest("button[data-cat]");
+    if (!btn) return;
+    todoFiltersEl.querySelectorAll("button").forEach(function(b){
+      b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+    });
+    var cat = btn.dataset.cat;
+    todoBox.querySelectorAll(".todo-g").forEach(function(sec){
+      sec.hidden = cat !== "all" && sec.dataset.cat !== cat;
+    });
+  });
 
   todoBox.addEventListener("change", function(e){
     var inp = e.target;
