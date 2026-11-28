@@ -139,6 +139,41 @@
   }
   .info a.link:hover{text-decoration:underline}
 
+  /* ── meaning ── */
+  .meaning{
+    position:relative;overflow:hidden;margin-bottom:14px;padding:20px 20px 18px;
+    background:linear-gradient(155deg,rgba(45,212,191,.13),rgba(45,212,191,0) 58%),var(--card);
+  }
+  .meaning::after{
+    content:"";position:absolute;right:-56px;top:-64px;width:170px;height:170px;border-radius:50%;
+    background:radial-gradient(circle,rgba(45,212,191,.22),transparent 70%);pointer-events:none;
+  }
+  .meaning__kicker{
+    display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--accent);
+  }
+  .meaning__kicker::before{content:"";width:16px;height:1.5px;border-radius:2px;background:var(--accent);opacity:.7}
+  .meaning h2{margin:9px 0 0;font-size:19px;font-weight:780;letter-spacing:-.025em;line-height:1.35}
+  .meaning .lead{margin:10px 0 0;font-size:13.8px;color:var(--muted);line-height:1.65}
+  .meaning__list{list-style:none;margin:17px 0 0;padding:0;display:grid;gap:0}
+  .meaning__list li{
+    display:grid;grid-template-columns:26px 1fr;gap:11px;
+    padding:14px 0 0;margin-top:14px;border-top:1px dashed var(--line);
+  }
+  .meaning__list li:first-child{margin-top:0;padding-top:0;border-top:0}
+  .meaning__no{
+    width:26px;height:26px;border-radius:9px;display:grid;place-items:center;
+    background:var(--accent-soft);color:var(--accent);font-size:12px;font-weight:800;
+    font-variant-numeric:tabular-nums;line-height:1;
+  }
+  .meaning__list b{display:block;font-size:14.5px;font-weight:720;letter-spacing:-.02em}
+  .meaning__list p{margin:3px 0 0;font-size:13px;color:var(--muted);line-height:1.62}
+  .meaning__foot{
+    margin:17px 0 0;padding-top:14px;border-top:1px solid var(--line);
+    font-size:12.5px;color:var(--muted);line-height:1.6;
+  }
+  @media(max-width:560px){.meaning{padding:18px 16px 16px}.meaning h2{font-size:18px}}
+
   /* ── day timeline ── */
   .day{padding:18px 18px 8px;margin-bottom:14px;position:relative;overflow:hidden}
   .day__head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
@@ -474,6 +509,36 @@
 
   <!-- ───────── 일정 ───────── -->
   <section class="panel" id="panel-schedule" role="tabpanel" aria-labelledby="tab-schedule">
+    <article class="card meaning" aria-labelledby="meaningTitle">
+      <div class="meaning__kicker">이번 출장의 의미</div>
+      <h2 id="meaningTitle">🧭 개원 후 첫 3인 여정</h2>
+      <p class="lead">개원하고 처음으로 세 사람이 함께 짐을 싸는 여행입니다. 진료 현장을 잠시 벗어나 각자의 방식으로 쉬고, 앞으로의 병원을 함께 이야기하는 사흘입니다.</p>
+      <ul class="meaning__list">
+        <li>
+          <span class="meaning__no">01</span>
+          <div>
+            <b>첫 3인 여행, 그리고 휴식</b>
+            <p>바쁜 진료를 잠시 내려놓고 떠나는 첫 동행. 일정 사이에 비워 둔 시간만큼은 각자의 쉼과 재충전으로 채웁니다.</p>
+          </div>
+        </li>
+        <li>
+          <span class="meaning__no">02</span>
+          <div>
+            <b>미래를 그리는 회의</b>
+            <p>각자의 자아실현과 한 가정의 가장으로서의 인생 계획 위에서, 동업 관계와 우리 동물병원의 다음 단계를 함께 그려보는 시간입니다.</p>
+          </div>
+        </li>
+        <li>
+          <span class="meaning__no">03</span>
+          <div>
+            <b>아시아 수의전문의의 흐름</b>
+            <p>AiCVS · AiCVIM이 지금 어디를 향하는지, 아시아 수의전문의 제도의 현재와 학회의 분위기를 직접 살피는 자리입니다.</p>
+          </div>
+        </li>
+      </ul>
+      <p class="meaning__foot">학회는 이 여행의 목적지 중 하나입니다. 쉼과 회의와 배움이 한자리에서 이루어지는 사흘로 남기를 바랍니다.</p>
+    </article>
+
     <div class="grid">
       <article class="card info">
         <div class="info__top">
