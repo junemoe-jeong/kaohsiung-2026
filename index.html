@@ -386,6 +386,9 @@
   @media(prefers-reduced-motion:reduce){.flowline{animation:none!important}}
   /* 다크 테마에서는 무료 OSM 타일을 CSS로 반전해 다크 지도로 보여줍니다 */
   #routeMap .leaflet-tile-pane{transition:filter .3s ease}
+  html[data-theme="light"] #routeMap .leaflet-tile-pane{
+    filter:saturate(.74) brightness(1.03) contrast(.96);
+  }
   html[data-theme="dark"] #routeMap .leaflet-tile-pane{
     filter:grayscale(1) invert(1) brightness(.86) contrast(1.06);
   }
