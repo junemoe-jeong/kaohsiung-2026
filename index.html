@@ -902,8 +902,10 @@
           mapMarkers[st.id] = m;
         });
         (day.alt || []).forEach(function(chain){
-          var chainLL = (chain.from ? [SPOTS[chain.from].ll] : []).concat(chain.items.map(function(it){ return SPOTS[it.id].ll; }));
-          L.polyline(chainLL, { color:"#fba25c", weight:2, opacity:0.8, dashArray:"4 8", lineCap:"round", className:"flowline flowline--slow" }).addTo(mapGroup);
+          var chainLL = chain.items.map(function(it){ return SPOTS[it.id].ll; });
+          if (chainLL.length > 1){
+            L.polyline(chainLL, { color:"#fba25c", weight:2, opacity:0.8, dashArray:"4 8", lineCap:"round", className:"flowline flowline--slow" }).addTo(mapGroup);
+          }
           chain.items.forEach(function(it){
             var s = SPOTS[it.id];
             var m = L.marker(s.ll, { icon: pinIcon("", "pin--alt", 20), title:s.name, zIndexOffset:350 });
