@@ -356,6 +356,38 @@
   .todocount b{color:var(--accent);font-variant-numeric:tabular-nums}
   .todo__i.done b{text-decoration:line-through;color:var(--muted)}
   .todo__i.done .meta{opacity:.55}
+  .todo__i.done .ph img{opacity:.75}
+
+  /* ── 할 일 카드 사진 ── */
+  .todo__i .ph{
+    grid-column:1/-1;display:block;width:100%;margin:0 0 11px;padding:0;
+    border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card-2);
+    position:relative;cursor:zoom-in;-webkit-tap-highlight-color:transparent;appearance:none;
+  }
+  .todo__i .ph img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;transition:opacity .2s}
+  .todo__i .ph:active{transform:scale(.995)}
+  .todo__i .ph .zoom{
+    position:absolute;right:7px;bottom:7px;display:grid;place-items:center;
+    width:24px;height:24px;border-radius:50%;background:rgba(7,12,22,.6);backdrop-filter:blur(4px);
+    color:#eef4ff;pointer-events:none;
+  }
+  .todo__i .ph .zoom svg{width:13px;height:13px;stroke:#eef4ff;stroke-width:2.2;fill:none}
+
+  /* ── 사진 크게 보기 ── */
+  .photobig{
+    position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+    padding:calc(56px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));
+    background:rgba(4,8,15,.95);text-align:center;
+  }
+  .photobig[hidden]{display:none}
+  .photobig img{max-width:100%;max-height:72vh;border-radius:14px;object-fit:contain;box-shadow:0 24px 60px -20px rgba(0,0,0,.8)}
+  .photobig-x{
+    position:absolute;top:calc(14px + env(safe-area-inset-top));right:16px;width:40px;height:40px;border-radius:50%;
+    border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#eef4ff;font-size:15px;line-height:1;display:grid;place-items:center;
+  }
+  .photobig b{font-size:15px;font-weight:750;color:#eef4ff;letter-spacing:-.01em}
+  .photobig small{display:block;margin-top:9px;font-size:11px;color:rgba(238,244,255,.55);letter-spacing:0}
+  body.photobig-open{overflow:hidden}
 
   /* ── checklist ── */
   .progress{padding:16px;margin-bottom:14px}
@@ -802,7 +834,7 @@
     <div class="card free"><span class="free__k">개인 자유시간</span><p>각자 알아서 (개인 일정).</p></div>
     <p class="todocount" id="todoCount">고른 곳 <b>0</b>곳 · 전체 <b>0</b>곳</p>
     <div id="todoGroups"></div>
-    <p class="note">이동 시간·영업시간·값은 2026-11-28에 Google Maps와 각 매장 공개 정보로 확인한 값입니다. 학회 기간(12/12~13) 영업 여부는 그날 한 번 더 확인하세요. 대만 5% 택스리펀은 같은 날 같은 매장 2,000元 이상일 때 여권을 들고 백화점 환급 데스크에서 서류를 받아 공항에서(짐 부치기 전) 받습니다. 선물 품목은 ‘선물’ 탭에 정리되어 있습니다.</p>
+    <p class="note">식사·술 한잔 카드의 사진은 Google 지도 장소 사진에서 가져왔습니다 — 사진을 탭하면 크게 볼 수 있습니다. 이동 시간·영업시간·값은 2026-11-28에 Google Maps와 각 매장 공개 정보로 확인한 값입니다. 학회 기간(12/12~13) 영업 여부는 그날 한 번 더 확인하세요. 대만 5% 택스리펀은 같은 날 같은 매장 2,000元 이상일 때 여권을 들고 백화점 환급 데스크에서 서류를 받아 공항에서(짐 부치기 전) 받습니다. 선물 품목은 ‘선물’ 탭에 정리되어 있습니다.</p>
   </section>
 
   <!-- ───────── 강의표 ───────── -->
@@ -873,6 +905,12 @@
   <p class="hotel__big-cn" lang="zh-Hant">高雄中央公園英迪格酒店</p>
   <p class="hotel__big-addr" lang="zh-Hant">高雄市新興區中山一路4號</p>
   <p class="hotel__big-en">Hotel Indigo Kaohsiung Central Park</p>
+</div>
+
+<div class="photobig" id="photoBig" role="dialog" aria-modal="true" aria-label="사진 크게 보기" hidden>
+  <button class="photobig-x" id="photoBigX" type="button" aria-label="닫기">✕</button>
+  <img id="photoBigImg" alt="" decoding="async">
+  <div><b id="photoBigCap"></b><small>사진 · Google 지도</small></div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1536,6 +1574,7 @@
   var TODO = [
     { id:"meal", title:"셋이 함께 · 식사", sub:"9곳 · 뭘 먹는지·분위기·값까지", items:[
       { id:"jiusang", name:"九桑居酒屋", meta:"도보 7분(0.5km) · 17:30–01:30 · 매일 · 평점 4.9",
+        img:{src:"images/jiusang.jpg", alt:"九桑居酒屋 — 간장 양념에 구운 갈비와 채소"},
         facts:[
           ["무엇을","자리에 앉으면 닭다리살 국물(土雞腿鍋)을 무료로 내고 리필도 됩니다. 안주는 蔥鹽牛舌 280元, 明太子飯糰 80元, 芥末莎莎鮮蚵 250~300元, 豬排三明治 220元, 明太子焗洋芋 200元, 모둠 사시미 420元, 초밥 2점 100~180元."],
           ["분위기","신톈로 골목의 2층집. 테이블 간격이 넓고 조용한 편이라 셋이 마주 앉아 이야기하기 좋습니다."],
@@ -1544,6 +1583,7 @@
         tip:"첫날 저녁 회의 자리로 가장 부담이 적은 곳. 전화 07-216-9833.",
         maps:[{ll:[22.6226232,120.3043988], url:"https://maps.google.com/?cid=9416545731683026961&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"}] },
       { id:"shou", name:"翔 SHOU 居酒屋", meta:"도보 10분(0.7km) · 18:00–01:00 · 화 휴무 · 평점 4.5 · 값 높은 편",
+        img:{src:"images/shou.jpg", alt:"翔 SHOU 居酒屋 — 숯불 야키토리 꼬치"},
         facts:[
           ["무엇을","숯불에 바로 굽는 야키토리(닭꼬치)와 사시미, 생식용 관자, 참치, 마무리 볶음우동·우동. 사케는 獺祭 등 높은 등급을 갖춰 두었습니다."],
           ["분위기","목조 인테리어에 고양이 소품이 많은 가게. 테이블 간격이 넓어 대화하기 좋고, 주말 밤에는 조금 활기찹니다."],
@@ -1552,6 +1592,7 @@
         tip:"휴무는 화요일이라 12/12(토)·12/13(일) 모두 영업합니다.",
         maps:[{ll:[22.6204875,120.2980617], url:"https://maps.google.com/?cid=14875162921762862871&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"}] },
       { id:"rongshao", name:"容燒居酒屋 新興店", meta:"도보 16분 / 차 8분 · 18:00–02:00 · 매일 · 평점 4.9(2,193)",
+        img:{src:"images/rongshao.jpg", alt:"容燒居酒屋 — 모둠 꼬치"},
         facts:[
           ["무엇을","꼬치가 주력 — 돼지 토마토 55元, 대파 소고기 55元, 치즈 닭 60元, 명란 닭다리 70元(1串). 明太子雞翅 150元(2개), 鮭魚卵飯糰 99元, 明太子奶油烏龍麵 180元, 廣島 굴튀김 190元(4개), 크림 조개 160元."],
           ["분위기","2층 규모로 자리가 넓고 활기찬 편. 반려동물 동반 식당이라 대화는 조금 소란스러울 수 있습니다."],
@@ -1560,6 +1601,7 @@
         tip:"2시간 제한이 있어 예약(Inline)이 안전합니다. 전화 07-285-6359.",
         maps:[{ll:[22.633688,120.3018708], url:"https://maps.google.com/?cid=7193955379336807505&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"}] },
       { id:"gangyuan", name:"港園牛肉麵", meta:"도보 24분(1.7km) · 10:30–20:00 · 매일 · 60년 노포",
+        img:{src:"images/gangyuan.jpg", alt:"港園牛肉麵 — 우육면 한 그릇"},
         facts:[
           ["무엇을","우육면은 국물·비빔 모두 140元, 돼지족발면 140元, 우육탕 160元. 비빔면에는 돼지기름 소스가 들어가고 맑은 국물이 따라 나옵니다. 牛筋·牛肚 100元(소)/180元(대), 소菜 40元."],
           ["분위기","회전이 빠른 노포. 관광객과 현지인이 섞여 늘 붐비고, 오래 앉아 이야기하는 자리는 아닙니다."],
@@ -1568,6 +1610,7 @@
         tip:"염청구라 호텔에서 걸어 24분 — 귀국일(12/14 월) 점심 후보입니다. 월요일도 휴무 없이 엽니다.",
         maps:[{ll:[22.621090,120.287785], url:"https://maps.google.com/?cid=16439755421490042439&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"}] },
       { id:"dtf", name:"딘타이펑 (漢神巨蛋 B1)", meta:"차 22분(5.7km) · 11:00–21:00 · 매일",
+        img:{src:"images/dtf.jpg", alt:"딘타이펑 — 김이 오르는 샤오롱바오"},
         facts:[
           ["무엇을","샤오롱바오 280元(10개), 게살 샤오롱바오 430元, 排骨蛋炒飯 310元, 蝦肉紅油抄手 230元, 紅燒牛肉麵 300元, 타로 샤오롱바오 23元/개."],
           ["분위기","밝고 깔끔한 홀, 가족·관광객이 많습니다. 셋이 앉아 이야기하기 무난합니다."],
@@ -1576,6 +1619,7 @@
         tip:"전화 예약은 받지 않습니다 — 앱이나 현장 대기표. 주말 저녁은 1시간 넘게 기다릴 수 있어 오픈 직후나 늦은 점심이 낫습니다.",
         maps:[{ll:[22.6693706,120.3027479], url:"https://maps.google.com/?cid=11923744254839123432&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"}] },
       { id:"kec", name:"학회 점심 ① 三多商圈 백화점 식당가", meta:"KEC 도보 20분(1.3km) / 차 8분 · 11:00–21:30(금·토 22:00)",
+        img:{src:"images/kec.jpg", alt:"三多商圈 SOGO 高雄店 외관"},
         facts:[
           ["무엇을","SOGO·신광삼월·대원백 세 곳이 붙어 있습니다. 신광삼월 B1 푸드코트의 樺達奶茶·雙妃奶茶(대만 밀크티 명물), 각 관 식당가의 일식·중식·태국식, 대원백 17층 漢來海港 뷔페(런치 900元~)."],
           ["분위기","냉방과 좌석이 안정적이라 학회 배지 차림으로 점심 먹기 가장 무난합니다. 셋이 각자 다른 메뉴를 골라도 됩니다."],
@@ -1584,6 +1628,7 @@
         tip:"12/12(토)·12/13(일) 모두 영업. 걷기 20분이 부담되면 차로 8분입니다.",
         maps:[{ll:[22.6141341,120.3061175], url:"https://maps.google.com/?cid=7230012807682378920&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"}, {label:"新光三越", ll:[22.6145426,120.3067985], url:"https://maps.google.com/?cid=16393821168882721936&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"}, {label:"大遠百", ll:[22.6127672,120.3043248], url:"https://maps.google.com/?cid=4153069660879728238&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"}] },
       { id:"yelutown", name:"학회 점심 ② 耶魯小鎮 Yaletown Bistro", meta:"KEC 도보 14분(0.9km) · 11:30–21:30(토) · 일 11:30–15:30 · 화·목 휴무",
+        img:{src:"images/yelutown.jpg", alt:"耶魯小鎮 — 그릴에 구운 샌드위치"},
         facts:[
           ["무엇을","브런치·파스타·샐러드·스테이크 플레이트와 커피. 대만·중화 음식에 입이 물렸을 때 바꿔 보는 양식 선택지입니다."],
           ["분위기","동네 비스트로 — 테이블 간격이 넉넉하고 조용해 셋이 대화하기 좋습니다."],
@@ -1592,6 +1637,7 @@
         tip:"12/12(토)는 21:30까지, 12/13(일)은 15:30까지만 합니다 — 일요일 저녁은 안 됩니다. 전화 07-334-1257.",
         maps:[{ll:[22.6121019,120.3034935], url:"https://maps.google.com/?cid=6526965706952201984&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"}] },
       { id:"xinglongju", name:"興隆居 (아침 탕바오)", meta:"도보 19분(1.3km) · 04:30–11:30 · 월·화 휴무 · 평점 4.2(9,224)",
+        img:{src:"images/xinglongju.jpg", alt:"興隆居 — 김이 오르는 탕바오"},
         facts:[
           ["무엇을","1954년부터 이어진 아침 노포. 탕바오(1개 20~30元대, 만두만 한 크기에 국물이 듭니다), 燒餅 25元, 事事如意燒餅 70元(번데기·계란·유조·채소까지 다 넣은 올인 버전), 燒餅+蔥蛋+酸菜 48元, 飯糰 30元, 鍋貼 5개 25元, 豆漿 22元·米漿 25元."],
           ["분위기","줄이 두 갈래(탕바오 줄 / 빵 줄)로 나뉘고, 쟁반에 담아 계산하는 방식. 회전이 빨라 셋이 앉을 자리는 금방 납니다."],
@@ -1600,6 +1646,7 @@
         tip:"호텔 조식 대신 아침을 바꿔 볼 때. 12/13(일)은 영업하고 귀국일 12/14(월)은 휴무입니다. 전화 07-261-6787.",
         maps:[{ll:[22.6303772,120.2936811], url:"https://maps.google.com/?cid=4215449525380385725&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"}] },
       { id:"ruifeng", name:"루이펑 야시장 (瑞豐夜市)", meta:"차 21분(5.4km) · 17:00–24:00 · 월·수 휴무 · MRT 巨蛋站 1번 출구 2–5분",
+        img:{src:"images/ruifeng.jpg", alt:"瑞豐夜市 — 밤의 노점 거리"},
         facts:[
           ["무엇을","天使雞排(두툼한 치킨커틀릿 100元), 曾氏福建炒麵(새우·오징어가 들어간 해륙 볶음면), 石記臭豆腐, 阿嬤ㄟ麻油雞飯(앉을 자리가 있는 곳), 火魂德國豬腳(금~일만), 文哥鮮奶麻糬(1개 15元), 木瓜牛奶 55~85元."],
           ["분위기","포장마차 사이를 걷는 대만식 야시장. 셋이 각자 사서 나눠 먹기 좋고, 앉을 자리는 적습니다."],
@@ -1610,6 +1657,7 @@
     ]},
     { id:"drink", title:"셋이 함께 · 술 한잔", sub:"5곳 · 주종·안주·조용한 정도", items:[
       { id:"yojo", name:"酉酒 yojo.bistro", meta:"도보 12분(0.9km) · 19:00–03:00 · 일·월 휴무 · 평점 5.0",
+        img:{src:"images/yojo.jpg", alt:"酉酒 yojo.bistro — 2층 바 좌석"},
         facts:[
           ["무엇을","칵테일과 와인, 안주는 소규모 비스트로 메뉴. 잔 단위 칵테일 위주로 고르면 됩니다."],
           ["분위기","2층의 작은 로컬 바. 조용히 앉아 이야기하는 쪽에 맞습니다."],
@@ -1618,6 +1666,7 @@
         tip:"12/12(토)은 열고 12/13(일)은 쉽니다 — 토요일 밤 후보.",
         maps:[{ll:[22.6224818,120.3072708], url:"https://maps.google.com/?cid=15229448862922572563&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"}] },
       { id:"grams", name:"貳拾壹克 21 Grams", meta:"도보 14분(0.9km) · 14:00–02:00(금·토 03:00) · 매일 · 평점 4.9",
+        img:{src:"images/grams.jpg", alt:"21 Grams — 바 카운터와 병 진열"},
         facts:[
           ["무엇을","스페셜티 커피와 칵테일, 셀렉트숍이 한 공간에. 낮에는 커피, 저녁부터는 술로 이어집니다."],
           ["분위기","차분한 카페 분위기에서 시작해 밤에는 바가 됩니다. 셋이 앉아 대화하기 편합니다."],
@@ -1626,6 +1675,7 @@
         tip:"12/12(토)·12/13(일) 모두 영업 — 학회가 끝난 일요일 밤에도 갈 수 있는 곳.",
         maps:[{ll:[22.6318776,120.3025574], url:"https://maps.google.com/?cid=13375678790951534250&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"}] },
       { id:"wanglou", name:"望樓 Barbican", meta:"차 10분(2.3km) · 11:00–02:00(금·토 03:00) · 매일 · 평점 4.8",
+        img:{src:"images/wanglou.jpg", alt:"望樓 Barbican — 창가 자리와 식물 인테리어"},
         facts:[
           ["무엇을","낮에는 커피·차, 19:00부터 창작 칵테일. 프렌치 바게트 샌드위치(鹹豬肉·豬肚), 트러플 감자튀김 같은 안주."],
           ["분위기","2층 창가 자리가 주력인 꽃·식물 인테리어 가게. 조용한 편이지만 칵테일 값이 센 편입니다."],
@@ -1634,6 +1684,7 @@
         tip:"호텔에서 차로 10분 — 늦게까지 앉다가 차로 돌아오는 코스.",
         maps:[{ll:[22.6338985,120.3139952], url:"https://maps.google.com/?cid=2241748458406866330&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"}] },
       { id:"jiusang2", name:"九桑居酒屋 (식사 겸)", meta:"도보 7분(0.5km) · 17:30–01:30 · 매일",
+        img:{src:"images/jiusang.jpg", alt:"九桑居酒屋 — 간장 양념에 구운 갈비와 채소"},
         facts:[
           ["무엇을","사케·하이볼·생맥주에 안주가 다양합니다. 위 식사 카드와 같은 집이라 밥을 먹고 그대로 앉아 이어갈 수 있습니다."],
           ["분위기","조용한 편, 테이블 간격 넓음."],
@@ -1642,6 +1693,7 @@
         tip:"첫날 회의 뒤 술자리까지 한 자리에서 끝내는 선택지.",
         maps:[{ll:[22.6226232,120.3043988], url:"https://maps.google.com/?cid=9416545731683026961&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"}] },
       { id:"zhangmen", name:"掌門精釀 駁二", meta:"차 13분(3.0km) · 보얼 안 · 11:30–21:00(금·토 22:00) · 평점 4.3",
+        img:{src:"images/zhangmen.jpg", alt:"掌門精釀 駁二 — 크래프트 맥주 한 잔"},
         facts:[
           ["무엇을","대만 크래프트 맥주를 탭에서 골라 마시는 브루어리 직영점. IPA·바이츠 등을 잔으로, 테이스팅 세트도 있습니다."],
           ["분위기","항구 앞 야외 자리 — 보얼 산책하다 앉기 좋고 실내는 캐주얼합니다."],
@@ -1813,6 +1865,10 @@
         var id = g.id + "-" + it.id;
         var on = !!todoState[id];
         return '<li class="todo__i' + (on ? ' done' : '') + '">' +
+          (it.img ? '<button class="ph" type="button" data-src="' + esc(it.img.src) + '" data-alt="' + esc(it.img.alt || it.name) + '" data-cap="' + esc(it.name) + '" aria-label="' + esc(it.name) + ' 사진 크게 보기">' +
+              '<img src="' + esc(it.img.src) + '" alt="' + esc(it.img.alt || it.name) + '" width="720" height="405" loading="lazy" decoding="async">' +
+              '<span class="zoom"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2M11 8v6M8 11h6"/></svg></span>' +
+            '</button>' : '') +
           '<label for="td-' + id + '">' +
             '<input type="checkbox" id="td-' + id + '" data-id="' + id + '"' + (on ? ' checked' : '') + '>' +
             '<span class="box"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>' +
@@ -1849,6 +1905,36 @@
     todoBox.querySelectorAll(".todo-g").forEach(function(sec){
       sec.hidden = cat !== "all" && sec.dataset.cat !== cat;
     });
+  });
+
+  /* 사진 크게 보기 */
+  var photoBig = document.getElementById("photoBig");
+  var photoBigImg = document.getElementById("photoBigImg");
+  var photoBigCap = document.getElementById("photoBigCap");
+  var photoBigX = document.getElementById("photoBigX");
+  function showPhotoBig(on){
+    if (!photoBig) return;
+    photoBig.hidden = !on;
+    document.body.classList.toggle("photobig-open", on);
+    if (!on && photoBigImg) photoBigImg.removeAttribute("src");
+    if (on && photoBigX) photoBigX.focus();
+  }
+  todoBox.addEventListener("click", function(e){
+    var btn = e.target.closest("button.ph");
+    if (!btn) return;
+    e.preventDefault();
+    if (!photoBigImg) return;
+    photoBigImg.src = btn.getAttribute("data-src");
+    photoBigImg.alt = btn.getAttribute("data-alt") || "";
+    if (photoBigCap) photoBigCap.textContent = btn.getAttribute("data-cap") || "";
+    showPhotoBig(true);
+  });
+  if (photoBigX) photoBigX.addEventListener("click", function(){ showPhotoBig(false); });
+  if (photoBig) photoBig.addEventListener("click", function(e){
+    if (e.target === photoBig || e.target === photoBigImg) showPhotoBig(false);
+  });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape" && photoBig && !photoBig.hidden) showPhotoBig(false);
   });
 
   todoBox.addEventListener("change", function(e){
