@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="가오슝 2026">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d9488'/%3E%3Cpath d='M14 40c6-14 10-20 18-20s12 6 18 20' fill='none' stroke='%23ecfeff' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='46' r='4' fill='%23fdba74'/%3E%3C/svg%3E">
-<meta name="description" content="2026 가오슝 AiCVS & AiCVIM 학회 출장 동행 가이드 — 일정, 강의 시간표, 맛집·바, 준비물 체크리스트.">
+<meta name="description" content="2026 가오슝 AiCVS & AiCVIM 학회 출장 동행 가이드 — 일정, 강의 시간표, 맛집·바, 선물 추천, 출국 전 체크리스트.">
 <title>가오슝 2026 · 출장 동행 가이드</title>
 <style>
   *,*::before,*::after{box-sizing:border-box}
@@ -258,9 +258,14 @@
   .b-walk{background:rgba(16,185,129,.14);color:#059669}
   .b-book{background:rgba(245,158,11,.16);color:#b45309}
   .b-ticket{background:rgba(59,130,246,.14);color:#2563eb}
+  .b-gift{background:rgba(139,92,246,.15);color:#7c3aed}
   html[data-theme="dark"] .b-walk{color:#6ee7b7}
   html[data-theme="dark"] .b-book{color:#fcd34d}
   html[data-theme="dark"] .b-ticket{color:#93c5fd}
+  html[data-theme="dark"] .b-gift{color:#c4b5fd}
+  .gift__buy{margin:0;font-size:12.5px;color:var(--muted);line-height:1.5}
+  .gift__buy b{color:var(--text);font-weight:650}
+  .note--lead{margin:0 0 14px}
   .place__links{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
   .btn{
     display:inline-flex;align-items:center;gap:6px;text-decoration:none;
@@ -309,7 +314,7 @@
     position:fixed;z-index:40;left:50%;transform:translateX(-50%);
     bottom:calc(14px + env(safe-area-inset-bottom));
     width:min(540px,calc(100% - 24px));
-    display:grid;grid-template-columns:repeat(4,1fr);gap:2px;padding:6px;
+    display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:6px;
     background:var(--bar);border:1px solid var(--bar-line);border-radius:22px;
     backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);
     box-shadow:0 18px 40px -24px rgba(0,0,0,.55);
@@ -320,6 +325,7 @@
     font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:-.01em;
     transition:.2s;-webkit-tap-highlight-color:transparent;
   }
+  @media(max-width:370px){.tabbar button{font-size:9.5px;padding:7px 1px 6px}.tabbar button svg{width:19px;height:19px}}
   .tabbar button svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
   .tabbar button[aria-selected="true"]{color:var(--accent)}
   html[data-theme="dark"] .tabbar button[aria-selected="true"]{color:var(--accent);background:rgba(45,212,191,.1)}
@@ -462,11 +468,10 @@
     <article class="card day">
       <div class="day__head">
         <div class="day__date"><b>14</b><i>MON</i></div>
-        <div class="day__ttl"><b>기념품 &amp; 귀국</b><span>12월 14일 월요일 · 펑리수 → 우육면 → 공항</span></div>
+        <div class="day__ttl"><b>귀국</b><span>12월 14일 월요일 · 우육면 점심 → 공항</span></div>
       </div>
       <ul class="tl">
-        <li><time>08:00</time><div class="ev"><b>조식 후 체크아웃</b><small>짐은 프런트에 보관</small></div></li>
-        <li><time>10:00</time><div class="ev"><b>써니힐 펑리수</b><span class="tag">기념품</span><small>파인애플 케이크 — 보냉 포장 여부 확인</small></div></li>
+        <li><time>08:00</time><div class="ev"><b>조식 후 체크아웃</b><small>짐은 프런트에 보관 · 시간 여유</small></div></li>
         <li><time>11:30</time><div class="ev ev--star"><b>항원우육면 점심</b><small>10:30–20:00 · 염청구 노포</small></div></li>
         <li><time>13:15</time><div class="ev"><b>공항 이동</b><small>KHH까지 MRT 약 25분 / 우버 약 20분</small></div></li>
         <li><time>15:45</time><div class="ev ev--star"><b>BR172 출발</b><small>19:40 인천 T1 도착</small></div></li>
@@ -492,13 +497,26 @@
     <p class="note">예약 배지는 현지 사정에 따라 달라질 수 있습니다. 금·토 저녁 바는 미리 자리를 잡아 두는 편이 안전합니다.</p>
   </section>
 
+  <!-- ───────── 선물 추천 ───────── -->
+  <section class="panel" id="panel-gifts" role="tabpanel" aria-labelledby="tab-gifts" hidden>
+    <p class="note note--lead">선택 사항입니다 — 가족·지인·본인을 위해 원하실 때만 참고하세요. 일정에서는 빼 두었습니다.</p>
+    <div class="filters" id="giftFilters" role="group" aria-label="선물 카테고리 필터"></div>
+    <div class="places" id="gifts"></div>
+    <p class="note">술은 기내 반입·면세 한도를 확인하세요. 펑리수는 유통기한이 짧아 귀국일에 가까운 매장에서 사는 편이 좋습니다.</p>
+  </section>
+
   <!-- ───────── 체크리스트 ───────── -->
   <section class="panel" id="panel-check" role="tabpanel" aria-labelledby="tab-check" hidden>
     <div class="card progress">
       <div class="progress__row"><b>출국 준비</b><span id="progText">0 / 0</span></div>
       <div class="bar"><i id="progBar"></i></div>
     </div>
-    <ul class="check" id="checklist"></ul>
+    <div id="checklist">
+      <div class="sec-h"><h2>출국 전 할 일</h2><span id="count-pre">0 / 0</span></div>
+      <ul class="check" id="check-pre"></ul>
+      <div class="sec-h"><h2>짐 챙기기 / 준비물</h2><span id="count-pack">0 / 0</span></div>
+      <ul class="check" id="check-pack"></ul>
+    </div>
     <button class="reset" id="resetBtn">체크 초기화</button>
     <p class="note">체크 상태는 이 기기 브라우저에만 저장됩니다. 기기를 바꾸면 다시 체크해 주세요.</p>
   </section>
@@ -519,8 +537,11 @@
   <button id="tab-places" role="tab" data-tab="places" aria-selected="false" aria-controls="panel-places">
     <svg viewBox="0 0 24 24"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>맛집·바
   </button>
+  <button id="tab-gifts" role="tab" data-tab="gifts" aria-selected="false" aria-controls="panel-gifts">
+    <svg viewBox="0 0 24 24"><path d="M4 10h16v10H4z"/><path d="M4 10V7h16v3M12 7v13"/><path d="M12 7C10 7 8 6 8 4.5A1.5 1.5 0 0 1 10.5 3C11.6 3 12 4.6 12 7zM12 7c2 0 4-1 4-2.5A1.5 1.5 0 0 0 13.5 3C12.4 3 12 4.6 12 7z"/></svg>선물
+  </button>
   <button id="tab-check" role="tab" data-tab="check" aria-selected="false" aria-controls="panel-check">
-    <svg viewBox="0 0 24 24"><path d="M9 4h6a2 2 0 0 1 2 2v1h1a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1V6a2 2 0 0 1 2-2z"/><path d="M9 13.5l2 2 4-4"/></svg>준비물
+    <svg viewBox="0 0 24 24"><path d="M9 4h6a2 2 0 0 1 2 2v1h1a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1V6a2 2 0 0 1 2-2z"/><path d="M9 13.5l2 2 4-4"/></svg>체크리스트
   </button>
 </nav>
 
@@ -568,7 +589,7 @@
   });
 
   /* ── tabs ── */
-  var TABS = ["schedule","program","places","check"];
+  var TABS = ["schedule","program","places","gifts","check"];
   function showTab(name, push){
     if (TABS.indexOf(name) < 0) name = "schedule";
     TABS.forEach(function(t){
@@ -818,9 +839,6 @@
     { cat:"food", kind:"미식 · 아침", name:"싱룽쥐 탕바오", badge:["walk","워크인"],
       desc:"04:30–11:30, 월 휴무. 새벽·아침에 줄 서는 탕바오.",
       map:"興隆居" },
-    { cat:"food", kind:"미식 · 기념품", name:"써니힐 펑리수", badge:["walk","워크인"],
-      desc:"파인애플 케이크. 귀국일 오전에 들러 포장.",
-      map:"微熱山丘 高雄" },
     { cat:"wellness", kind:"웰니스 · 마사지", name:"활력족 24시 발 마사지", badge:["book","예약 권장"],
       desc:"학회 끝난 밤에 다리 풀기. 24시간 운영.",
       map:"高雄 24小時 腳底按摩" }
@@ -866,21 +884,90 @@
     renderPlaces(btn.dataset.cat);
   });
 
+  /* ── gifts (선택 사항) ── */
+  var GIFTS = [
+    { cat:"liquor", kind:"주류 · 싱글몰트", name:"카발란(Kavalan) 위스키", who:"본인 · 애주가",
+      desc:"대만 대표 싱글몰트. 솔리스트·클래식 라인업이 무난하고, 공항 면세가가 시내보다 유리합니다.",
+      buy:"가오슝 공항 면세점 · 시내 주류 전문점", map:"Kavalan whisky 高雄" },
+    { cat:"liquor", kind:"주류 · 고량주", name:"금문고량주 58도", who:"어른 · 애주가",
+      desc:"대만 전통 고량주. 도수가 높아 취향을 확인하고 소량으로 고르는 편이 좋습니다.",
+      buy:"까르푸 등 대형 마트 · 공항 면세점", map:"金門高粱酒 高雄" },
+    { cat:"dessert", kind:"디저트 · 펑리수", name:"써니힐(SunnyHills) 펑리수", who:"가족 · 직장 동료",
+      desc:"100% 파인애플 속에 개별 포장. 유통기한이 짧으니 구매일과 보냉 포장을 확인하세요.",
+      buy:"보얼예술특구 매장 (호텔에서 도보권)", map:"微熱山丘 高雄" },
+    { cat:"dessert", kind:"디저트 · 펑리수·누가", name:"치아더(ChiaTe) 펑리수 · 누가크래커", who:"가족 · 아이 간식",
+      desc:"타이베이 유명 브랜드. 가오슝에서는 편의점·마트에서 소량으로 구할 수 있습니다.",
+      buy:"세븐일레븐 · 까르푸 등 시내 편의점·마트" },
+    { cat:"tea", kind:"차 · 우롱·티백", name:"고산 우롱차(아리산·리산) & 밀크티 티백", who:"부모님 · 아내",
+      desc:"아리산·리산 고산차는 향이 살아 있고, 티백은 가볍게 나눠 주기 좋습니다.",
+      buy:"백화점 지하 식품관 · 차 전문점", map:"高山茶 高雄" },
+    { cat:"misc", kind:"잡화 · 간식·뷰티", name:"대만 망고젤리 · 흑진주 마스크팩", who:"가벼운 지인 · 가족",
+      desc:"가볍고 부피가 적어 여러 명에게 나눠 주기 좋습니다.",
+      buy:"까르푸 · 왓슨스 · 코스메드", map:"Watsons 高雄" }
+  ];
+  var GIFT_CATS = [
+    { id:"all", label:"전체" },
+    { id:"liquor", label:"주류" },
+    { id:"dessert", label:"디저트" },
+    { id:"tea", label:"차" },
+    { id:"misc", label:"잡화" }
+  ];
+
+  var giftFiltersEl = document.getElementById("giftFilters");
+  giftFiltersEl.innerHTML = GIFT_CATS.map(function(c, i){
+    return '<button aria-pressed="' + (i === 0) + '" data-gcat="' + c.id + '">' + esc(c.label) + '</button>';
+  }).join("");
+
+  function renderGifts(cat){
+    var list = GIFTS.filter(function(g){ return cat === "all" || g.cat === cat; });
+    document.getElementById("gifts").innerHTML = list.map(function(g){
+      var badge = '<span class="badge b-gift">' + esc(g.who) + '</span>';
+      var links = "";
+      if (g.map){
+        links = '<a class="btn btn--primary" href="' + gmap(g.map) + '" target="_blank" rel="noopener">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>구글맵</a>';
+      }
+      return '<article class="card place">' +
+        '<div class="place__top"><div><div class="kind">' + esc(g.kind) + '</div><h3>' + esc(g.name) + '</h3></div>' + badge + '</div>' +
+        '<p>' + esc(g.desc) + '</p>' +
+        '<p class="gift__buy"><b>구매처</b> · ' + esc(g.buy) + '</p>' +
+        '<div class="place__links">' + links + '</div>' +
+      '</article>';
+    }).join("");
+  }
+  renderGifts("all");
+  giftFiltersEl.addEventListener("click", function(e){
+    var btn = e.target.closest("button[data-gcat]");
+    if (!btn) return;
+    giftFiltersEl.querySelectorAll("button").forEach(function(b){
+      b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+    });
+    renderGifts(btn.dataset.gcat);
+  });
+
   /* ── checklist ── */
   var CHECK_KEY = "kaohsiung2026:checklist:v1";
-  var ITEMS = [
-    { id:"passport", t:"여권 유효기간 6개월 이상", d:"출국일 기준 2027-06-11 이후까지 유효해야 합니다" },
-    { id:"livestock", t:"축산관계자 출국신고", d:"ARS 1670-2870 · 출국 전 신고" },
-    { id:"esim", t:"해외 데이터 eSIM", d:"유효기간 1년 · 잔여 데이터 이월되는 eSIM" },
-    { id:"cash", t:"대만 달러 현금", d:"콩그레스 디너 현장 결제 NT$2,310 · 야시장 · 치진섬" },
-    { id:"adapter", t:"110V 어댑터", d:"대만은 110V / A형 — 한국 220V 플러그 그대로는 안 됩니다" },
-    { id:"layer", t:"얇은 겉옷 · 선글라스", d:"낮 24–26°C, 밤 17–18°C — 일교차 대비" },
-    { id:"shoes", t:"루프탑용 스마트 캐주얼", d:"Pier No.1은 슬리퍼·비치웨어 입장 불가" },
-    { id:"checkin", t:"항공 모바일 체크인", d:"12/9(수) 11:45 오픈 · 3인 함께 체크인" },
-    { id:"docs", t:"학회 등록 확인증 · 명함", d:"현장 데스크·해외 연자 교류용" },
-    { id:"meds", t:"상비약 · 멀미약", d:"치진섬 페리 5분 구간 대비" },
-    { id:"battery", t:"보조배터리 · 충전기", d:"기내 반입 20,000mAh 이하" }
+  var GROUPS = [
+    { id:"pre", title:"출국 전 할 일", items:[
+      { id:"livestock", t:"축산관계자 출국신고", d:"ARS 1670-2870 · 출국 전 전화 신고" },
+      { id:"checkin", t:"에바항공 모바일 체크인", d:"12/9(수) 11:45 오픈 · 3인 함께 체크인" },
+      { id:"esim", t:"해외 데이터 eSIM 구매·세팅", d:"유효기간 1년 · 잔여 데이터 이월되는 eSIM" },
+      { id:"cash", t:"대만 달러(NTD) 현금 준비", d:"공식 디너 NT$2,310 + 치진섬·야시장·이지카드 충전" },
+      { id:"passport", t:"여권 유효기간 확인", d:"출국일 기준 6개월 이상 — 2027-06-11 이후까지" },
+      { id:"booking", t:"1차 바·식당 사전 예약", d:"Maltail 금·토 저녁 등 필요 시" }
+    ]},
+    { id:"pack", title:"짐 챙기기 / 준비물", items:[
+      { id:"passport-carry", t:"여권", d:"모바일 탑승권과 함께 항상 몸에" },
+      { id:"adapter", t:"110V 멀티어댑터(돼지코)", d:"대만은 110V / A형 — 한국 220V 플러그 그대로는 안 됩니다" },
+      { id:"battery", t:"보조배터리(기내 반입)", d:"20,000mAh 이하 · 위탁 수하물 불가" },
+      { id:"layer", t:"가벼운 가을 겉옷·가디건, 선글라스", d:"낮 24–26°C / 밤 17–18°C — 일교차 대비" },
+      { id:"shoes", t:"스마트 캐주얼 신발", d:"Pier No.1 루프탑은 슬리퍼·비치웨어 입장 불가" },
+      { id:"meds", t:"상비약·개인 위생용품", d:"치진섬 페리 대비 멀미약 포함" },
+      { id:"docs", t:"학회 등록 확인증 · 명함", d:"현장 데스크·해외 연자 교류용" }
+    ]}
   ];
+  var ALL_ITEMS = [];
+  GROUPS.forEach(function(g){ g.items.forEach(function(it){ ALL_ITEMS.push(it); }); });
 
   var state = {};
   try {
@@ -889,20 +976,27 @@
   } catch(e){}
 
   var listEl = document.getElementById("checklist");
-  listEl.innerHTML = ITEMS.map(function(it, i){
+  function itemHtml(it){
     return '<li><label for="ck-' + it.id + '">' +
       '<input type="checkbox" id="ck-' + it.id + '" data-id="' + it.id + '"' + (state[it.id] ? " checked" : "") + '>' +
       '<span class="box"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>' +
       '<span class="txt"><b>' + esc(it.t) + '</b><small>' + esc(it.d) + '</small></span>' +
     '</label></li>';
-  }).join("");
+  }
+  GROUPS.forEach(function(g){
+    document.getElementById("check-" + g.id).innerHTML = g.items.map(itemHtml).join("");
+  });
 
   function save(){
-    var ids = ITEMS.filter(function(it){ return state[it.id]; }).map(function(it){ return it.id; });
+    var ids = ALL_ITEMS.filter(function(it){ return state[it.id]; }).map(function(it){ return it.id; });
     try { localStorage.setItem(CHECK_KEY, JSON.stringify(ids)); } catch(e){}
-    var n = ids.length, total = ITEMS.length;
+    var n = ids.length, total = ALL_ITEMS.length;
     document.getElementById("progText").textContent = n + " / " + total + (n === total ? " · 완료!" : "");
     document.getElementById("progBar").style.width = (total ? (n / total * 100) : 0) + "%";
+    GROUPS.forEach(function(g){
+      var done = g.items.filter(function(it){ return state[it.id]; }).length;
+      document.getElementById("count-" + g.id).textContent = done + " / " + g.items.length;
+    });
     listEl.querySelectorAll("label").forEach(function(lb){
       var inp = lb.querySelector("input");
       lb.classList.toggle("done", !!inp.checked);
