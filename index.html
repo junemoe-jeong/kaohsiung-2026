@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="가오슝 2026">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d9488'/%3E%3Cpath d='M14 40c6-14 10-20 18-20s12 6 18 20' fill='none' stroke='%23ecfeff' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='46' r='4' fill='%23fdba74'/%3E%3C/svg%3E">
-<meta name="description" content="2026 가오슝 AiCVS & AiCVIM 학회 출장 동행 가이드 — 일정·동선 지도, 강의 시간표, 맛집·바, 선물 추천, 출국 전 체크리스트.">
+<meta name="description" content="2026 가오슝 AiCVS & AiCVIM 학회 출장 동행 가이드 — 확정 일정과 동선 지도, 할 일 목록, 강의 시간표, 맛집·바, 선물 추천, 출국 전 체크리스트.">
 <title>가오슝 2026 · 출장 동행 가이드</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <style>
@@ -210,6 +210,9 @@
     display:inline-block;margin-left:6px;padding:1px 7px;border-radius:6px;font-size:11px;font-weight:700;
     background:var(--sun-soft);color:var(--sun);vertical-align:1px;
   }
+  /* 비어 둔 시간 */
+  .tl .ev--open::before{background:transparent;border-style:dashed;border-color:var(--muted);opacity:.75}
+  .tl .ev--open b{color:var(--muted);font-weight:600}
 
   /* ── program ── */
   .seg{
@@ -314,6 +317,32 @@
   .btn svg{width:14px;height:14px;opacity:.8}
   .btn--primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
   .btn--primary:hover{color:var(--accent-ink);filter:brightness(1.06)}
+
+  /* ── 할 일 목록 ── */
+  .free{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding:14px 15px;margin-bottom:4px}
+  .free__k{font-size:10.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
+  .free p{margin:0;font-size:13.5px;color:var(--muted)}
+  .todo{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+  .todo__i{
+    display:grid;grid-template-columns:22px minmax(0,1fr);gap:11px;
+    padding:13px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow-sm);
+  }
+  .todo__i label{display:block;padding-top:1px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .todo__i input{position:absolute;opacity:0;pointer-events:none}
+  .todo__i .box{
+    display:grid;place-items:center;width:20px;height:20px;border-radius:7px;
+    border:2px solid var(--muted);opacity:.5;transition:.18s;
+  }
+  .todo__i .box svg{width:12px;height:12px;stroke:var(--accent-ink);stroke-width:3;fill:none;opacity:0;transition:.18s}
+  .todo__i input:checked ~ .box{background:var(--accent);border-color:var(--accent);opacity:1}
+  .todo__i input:checked ~ .box svg{opacity:1}
+  .todo__i b{font-size:14px;font-weight:700;letter-spacing:-.01em;line-height:1.4}
+  .todo__i .meta{display:block;margin-top:3px;font-size:11.5px;font-weight:650;color:var(--accent);letter-spacing:0;line-height:1.45}
+  .todo__i p{margin:5px 0 0;font-size:12.5px;color:var(--muted);line-height:1.55}
+  .todo__i .map{display:inline-block;margin-top:6px;font-size:11.5px;font-weight:700;color:var(--accent);text-decoration:none}
+  .todo__i .map:hover{text-decoration:underline}
+  .todo__i.done b{text-decoration:line-through;color:var(--muted)}
+  .todo__i.done .meta{opacity:.55}
 
   /* ── checklist ── */
   .progress{padding:16px;margin-bottom:14px}
@@ -444,7 +473,7 @@
     position:fixed;z-index:40;left:50%;transform:translateX(-50%);
     bottom:calc(14px + env(safe-area-inset-bottom));
     width:min(540px,calc(100% - 24px));
-    display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:6px;
+    display:grid;grid-template-columns:repeat(6,1fr);gap:2px;padding:6px;
     background:var(--bar);border:1px solid var(--bar-line);border-radius:22px;
     backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);
     box-shadow:0 18px 40px -24px rgba(0,0,0,.55);
@@ -455,7 +484,7 @@
     font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:-.01em;
     transition:.2s;-webkit-tap-highlight-color:transparent;
   }
-  @media(max-width:370px){.tabbar button{font-size:9.5px;padding:7px 1px 6px}.tabbar button svg{width:19px;height:19px}}
+  @media(max-width:390px){.tabbar button{font-size:10px;padding:7px 1px 6px}.tabbar button svg{width:20px;height:20px}}
   .tabbar button svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
   .tabbar button[aria-selected="true"]{color:var(--accent)}
   html[data-theme="dark"] .tabbar button[aria-selected="true"]{color:var(--accent);background:rgba(45,212,191,.1)}
@@ -554,7 +583,7 @@
           숙소
         </div>
         <strong>호텔 인디고 가오슝 센트럴파크</strong>
-        <p>MRT 중앙공원역 2번 출구 도보권 · 15층 루프탑 바 Pier No.1</p>
+        <p>MRT 중앙공원역 2번 출구 도보권 · 신싱구 중심(도보권 식당·백화점)</p>
         <a class="link" href="https://www.google.com/maps/search/?api=1&query=Hotel%20Indigo%20Kaohsiung%20Central%20Park" target="_blank" rel="noopener">지도 열기 ↗</a>
       </article>
       <article class="card info">
@@ -579,13 +608,13 @@
     <section class="card mapcard" aria-labelledby="mapTitle">
       <div class="maphead">
         <h2 id="mapTitle">동선 지도</h2>
-        <span>번호 순서대로 이동<br>숙소는 주황색</span>
+        <span>번호는 확정 동선 순서<br>회색 점은 정하지 않은 후보</span>
       </div>
       <div class="daychips" id="dayFilter" role="group" aria-label="지도 일자 선택">
-        <button data-day="all" aria-pressed="true">전체 거점<small>한눈에 보기</small></button>
-        <button data-day="d1" aria-pressed="false">12/11 금<small>도착 · 항구</small></button>
+        <button data-day="all" aria-pressed="true">전체 거점<small>확정 + 후보</small></button>
+        <button data-day="d1" aria-pressed="false">12/11 금<small>도착 · 휴식</small></button>
         <button data-day="d2" aria-pressed="false">12/12 토<small>학회 Day 1</small></button>
-        <button data-day="d3" aria-pressed="false">12/13 일<small>학회 · 치진</small></button>
+        <button data-day="d3" aria-pressed="false">12/13 일<small>학회 Day 2</small></button>
         <button data-day="d4" aria-pressed="false">12/14 월<small>귀국</small></button>
       </div>
       <div id="routeMap" aria-label="가오슝 일정 동선 지도"></div>
@@ -594,22 +623,20 @@
       <div class="routechips routechips--alt" id="routeChipsAlt"></div>
     </section>
 
-    <div class="sec-h"><h2>일자별 동선</h2><span>탁 트인 야외 · 강변 · 위스키 바 중심</span></div>
+    <div class="sec-h"><h2>일자별 동선</h2><span>확정된 것만 · 나머지는 ‘할 일’ 탭</span></div>
 
     <article class="card day" data-day="d1">
       <div class="day__head">
         <div class="day__date"><b>11</b><i>FRI</i></div>
-        <div class="day__ttl"><b>도착 &amp; 항구의 밤</b><span>12월 11일 금요일 · 보얼예술특구 → 아이허강</span></div>
+        <div class="day__ttl"><b>도착 · 체크인 · 휴식</b><span>12월 11일 금요일 · 이후 시간은 비워 두었습니다</span></div>
       </div>
       <ul class="tl">
         <li><time>09:30</time><div class="ev"><b>인천공항 T1 도착</b><small>체크인·수하물 위탁 후 라운지</small></div></li>
         <li><time>11:45</time><div class="ev ev--star"><b>BR145 출발</b><small>약 2시간 50분 · 시차 1시간(가오슝 UTC+8)</small></div></li>
         <li><time>13:55</time><div class="ev"><b>가오슝 KHH 도착 · 입국</b><small>공항 → 호텔 MRT 약 25분 / 우버 약 20분</small></div></li>
-        <li><time>15:00</time><div class="ev"><b>호텔 인디고 체크인</b><small>MRT 중앙공원역 2번 출구 · 짐 풀고 가볍게</small></div></li>
-        <li><time>16:30</time><div class="ev"><b>보얼예술특구 · 대강교 산책</b><small>항구 창고를 개조한 예술구 — 노을 시간대가 좋음</small></div></li>
-        <li><time>18:00</time><div class="ev"><b>장먼 브루잉 보얼점</b><span class="tag">야외</span><small>항구 앞 야외 좌석 크래프트비어</small></div></li>
-        <li><time>19:30</time><div class="ev"><b>아이허강변 르차오 포차</b><span class="tag">노천</span><small>강바람 맞으며 열炒 + 맥주</small></div></li>
-        <li><time>21:30</time><div class="ev ev--star"><b>15층 Pier No.1 루프탑</b><small>호텔 루프탑 야경 · 슬리퍼 입장 불가</small></div></li>
+        <li><time>15:00</time><div class="ev"><b>호텔 인디고 체크인</b><small>MRT 중앙공원역 2번 출구 · 짐 풀고 바로 쉬기</small></div></li>
+        <li><time>오후</time><div class="ev ev--open"><b>호텔에서 휴식</b><small>일정 없이 비워 둔 시간 — 낮잠·샤워·각자 정리</small></div></li>
+        <li><time>저녁</time><div class="ev ev--star"><b>3인 회의</b><small>자리와 시간은 그날 셋이 정합니다 · 안건은 동업 관계와 병원의 다음 단계</small></div></li>
       </ul>
     </article>
 
@@ -622,39 +649,44 @@
         <li><time>07:30</time><div class="ev"><b>호텔 조식</b><small>학회장까지 우버 6–8분, 08:30 접수 시작</small></div></li>
         <li><time>08:30</time><div class="ev"><b>KEC 도착 · 접수</b><small>등록 데스크에서 배지 수령</small></div></li>
         <li><time>09:00</time><div class="ev ev--star"><b>AiCVS · AiCVIM Day 1</b><small>09:00–17:00 · 상세는 ‘강의표’ 탭</small></div></li>
-        <li><time>17:00</time><div class="ev ev--star"><b>공식 콩그레스 디너</b><small>17:00–20:00 · 현장 결제</small></div></li>
-        <li><time>20:30</time><div class="ev"><b>Maltail 또는 Atman Space</b><span class="tag">위스키</span><small>싱글몰트 바 / 조용한 위스키·칵테일 바 (19:00–02:00)</small></div></li>
-        <li><time>23:00</time><div class="ev"><b>24시 발 마사지</b><small>활력족 — 하루 종일 앉아 있어 굳은 다리 풀기</small></div></li>
+        <li><time>18:30</time><div class="ev ev--star"><b>콩그레스 디너</b><small>학회 공식 · 호텔 밖</small></div></li>
+        <li><time>밤</time><div class="ev ev--open"><b>자유시간</b><small>디너 뒤는 비워 둠 — ‘할 일’ 탭의 후보 중에서 그때 정합니다</small></div></li>
       </ul>
     </article>
 
     <article class="card day" data-day="d3">
       <div class="day__head">
         <div class="day__date"><b>13</b><i>SUN</i></div>
-        <div class="day__ttl"><b>학회 Day 2 &amp; 치진섬</b><span>12월 13일 일요일 · 바다 · 야시장</span></div>
+        <div class="day__ttl"><b>학회 Day 2 &amp; 폐회</b><span>12월 13일 일요일 · KEC</span></div>
       </div>
       <ul class="tl">
         <li><time>07:30</time><div class="ev"><b>호텔 조식</b></div></li>
-        <li><time>09:00</time><div class="ev"><b>AiCVS · AiCVIM Day 2</b><small>09:00–17:20 · 오전 세션만 듣고 이동하는 선택지도 있음</small></div></li>
-        <li><time>13:30</time><div class="ev ev--star"><b>치진섬 (오전 세션 후 이동 시)</b><small>구산 페리 5분 · 해산물 거리 낮술 + 등대 산책</small></div></li>
-        <li><time>17:20</time><div class="ev"><b>폐회식 및 시상식 (전 세션 참석 시)</b><small>KEC 301A</small></div></li>
-        <li><time>19:00</time><div class="ev"><b>루이펑 야시장</b><span class="tag">미식</span><small>금·토·일 영업 / 월·수 휴무</small></div></li>
-        <li><time>21:00</time><div class="ev"><b>아이허강 Love Boat 유람선</b><small>15:00–22:00 현장 발권 · 야경 코스</small></div></li>
+        <li><time>09:00</time><div class="ev ev--star"><b>AiCVS · AiCVIM Day 2</b><small>09:00–17:20 · 상세는 ‘강의표’ 탭</small></div></li>
+        <li><time>17:20</time><div class="ev"><b>폐회식 및 시상식</b><small>전 세션 참석 시 · KEC 301A</small></div></li>
+        <li><time>밤</time><div class="ev ev--open"><b>자유시간</b><small>학회가 끝난 뒤는 비워 둠 — ‘할 일’ 탭의 후보 중에서 그때 정합니다</small></div></li>
       </ul>
     </article>
 
     <article class="card day" data-day="d4">
       <div class="day__head">
         <div class="day__date"><b>14</b><i>MON</i></div>
-        <div class="day__ttl"><b>귀국</b><span>12월 14일 월요일 · 우육면 점심 → 공항</span></div>
+        <div class="day__ttl"><b>귀국</b><span>12월 14일 월요일 · 공항 → BR172</span></div>
       </div>
       <ul class="tl">
         <li><time>08:00</time><div class="ev"><b>조식 후 체크아웃</b><small>짐은 프런트에 보관 · 시간 여유</small></div></li>
-        <li><time>11:30</time><div class="ev ev--star"><b>항원우육면 점심</b><small>10:30–20:00 · 염청구 노포</small></div></li>
+        <li><time>점심</time><div class="ev ev--open"><b>점심은 그때 정하기</b><small>공항 전 한 끼 — ‘할 일’ 탭의 식사 후보 중에서</small></div></li>
         <li><time>13:15</time><div class="ev"><b>공항 이동</b><small>KHH까지 MRT 약 25분 / 우버 약 20분</small></div></li>
         <li><time>15:45</time><div class="ev ev--star"><b>BR172 출발</b><small>19:40 인천 T1 도착</small></div></li>
       </ul>
     </article>
+  </section>
+
+  <!-- ───────── 할 일 ───────── -->
+  <section class="panel" id="panel-todo" role="tabpanel" aria-labelledby="tab-todo" hidden>
+    <p class="note note--lead">언제 할지는 현지에서 셋이 정합니다 — 시각은 비워 두었습니다. 아래는 고르기만 하면 되는 후보입니다.</p>
+    <div class="card free"><span class="free__k">개인 자유시간</span><p>각자 알아서 (개인 일정).</p></div>
+    <div id="todoGroups"></div>
+    <p class="note">이동 시간·영업시간은 2026-11-28 조회한 값입니다. 학회 기간 영업 여부는 그날 한 번 더 확인하세요. 선물 품목은 ‘선물’ 탭에 정리되어 있습니다.</p>
   </section>
 
   <!-- ───────── 강의표 ───────── -->
@@ -708,6 +740,9 @@
 <nav class="tabbar" role="tablist" aria-label="화면 전환">
   <button id="tab-schedule" role="tab" data-tab="schedule" aria-selected="true" aria-controls="panel-schedule">
     <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>일정
+  </button>
+  <button id="tab-todo" role="tab" data-tab="todo" aria-selected="false" aria-controls="panel-todo">
+    <svg viewBox="0 0 24 24"><path d="M4 6h10M4 12h10M4 18h7"/><path d="M17 15l2 2 3.5-3.5"/></svg>할 일
   </button>
   <button id="tab-program" role="tab" data-tab="program" aria-selected="false" aria-controls="panel-program">
     <svg viewBox="0 0 24 24"><path d="M4 5h16v12H4z"/><path d="M4 17v3M20 17v3M9 9h6M9 12h4"/></svg>강의표
@@ -768,7 +803,7 @@
   });
 
   /* ── tabs ── */
-  var TABS = ["schedule","program","places","gifts","check"];
+  var TABS = ["schedule","todo","program","places","gifts","check"];
   function showTab(name, push){
     if (TABS.indexOf(name) < 0) name = "schedule";
     TABS.forEach(function(t){
@@ -788,60 +823,77 @@
 
   /* ── 동선 지도 (Leaflet · API 키 없이 동작) ── */
   var TILE_URL = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
-  var CAT_COLOR = { stay:"#f59e0b", venue:"#818cf8", move:"#94a3b8", sight:"#2dd4bf", drink:"#f472b6", food:"#fb923c", wellness:"#a3e635" };
-  var CAT_LABEL = { stay:"숙소", venue:"학회장", move:"이동", sight:"관광", drink:"바", food:"미식", wellness:"웰니스" };
+  var CAT_COLOR = { stay:"#f59e0b", venue:"#818cf8", move:"#94a3b8", sight:"#2dd4bf", drink:"#f472b6", food:"#fb923c", wellness:"#a3e635", shop:"#38bdf8" };
+  var CAT_LABEL = { stay:"숙소", venue:"학회장", move:"이동", sight:"관광", drink:"바", food:"미식", wellness:"웰니스", shop:"쇼핑" };
 
   /* 좌표는 모두 Google Maps 장소 조회값(place_id 확인) — 2026-11-28 기준 */
   var SPOTS = {
-    airport:{ name:"가오슝 국제공항 (KHH)", short:"공항", kind:"이동 · 공항", cat:"move", ll:[22.574933,120.347154],
+    airport:{ name:"가오슝 국제공항 (KHH)", short:"공항", kind:"확정 · 공항", cat:"move", ll:[22.574933,120.347154],
       addr:"샤오강구 중산4로 2호", memo:"13:55 도착 · 시내까지 MRT 약 25분 / 우버 약 20분" },
-    hotel:{ name:"호텔 인디고 가오슝 센트럴파크", short:"호텔", kind:"숙소 · 베이스캠프", cat:"stay", ll:[22.624491,120.301423],
-      addr:"신싱구 중산1로 4호 · MRT 중앙공원역 도보권", memo:"3박 숙소 · 15층 루프탑 바 Pier No.1 · 침대만 보려고 돌아오는 길이 짧은 위치" },
-    kec:{ name:"가오슝 전람관 (KEC)", short:"KEC", kind:"학회장", cat:"venue", ll:[22.607874,120.298332],
-      addr:"첸전구 청궁2로 39", memo:"AiCVS · AiCVIM 2026 · 호텔에서 우버 6–8분 · 콩그레스 디너도 여기서" },
-    pier2:{ name:"보얼예술특구", short:"보얼", kind:"관광 · 항구", cat:"sight", ll:[22.619980,120.281529],
-      addr:"옌청구 다융로 1호", memo:"항구 창고를 개조한 예술구 — 16:30 노을 시간대가 좋음" },
-    bridge:{ name:"대강교 (Great Harbor Bridge)", short:"대강교", kind:"관광 · 항구", cat:"sight", ll:[22.617883,120.283875],
-      addr:"옌청구", memo:"보얼과 항구를 잇는 회전 보행교 · 야경이 이어집니다" },
-    zhangmen:{ name:"장먼 브루잉 보얼점", short:"장먼", kind:"바 · 크래프트비어", cat:"drink", ll:[22.619189,120.276705],
-      addr:"구산구 펑라이로 17호", memo:"항구 앞 야외 좌석 · 대만 크래프트비어 · 워크인" },
-    loveriver:{ name:"아이허강 · 러브보트 국빈선착장", short:"아이허강", kind:"관광 · 강변", cat:"sight", ll:[22.624208,120.290405],
-      addr:"첸진구 허둥로 176호 인근", memo:"르차오 포차(열炒) 노천 + 유람선 15:00–22:00 현장 발권" },
-    gushan:{ name:"구산 페리 선착장", short:"구산페리", kind:"이동 · 페리", cat:"move", ll:[22.619789,120.270056],
-      addr:"구산구 빈하이2로 1호", memo:"치진섬까지 페리 약 5분 · 이지카드 이용" },
-    cijin:{ name:"치진 해산물 거리", short:"치진", kind:"미식 · 항구", cat:"food", ll:[22.612019,120.267770],
-      addr:"치진구 먀오치안로 일대", memo:"해산물 거리 낮술 · 주말 낮부터 붐빕니다" },
-    cijinlh:{ name:"가오슝 등대 (치진 등대)", short:"등대", kind:"관광 · 바다", cat:"sight", ll:[22.615592,120.265070],
-      addr:"치진구 치샤샹 34호", memo:"언덕 위 등대까지 산책 · 항구와 바다 조망" },
-    maltail:{ name:"Maltail", short:"Maltail", kind:"바 · 싱글몰트", cat:"drink", ll:[22.620994,120.298889],
-      addr:"첸진구 중화4로 349-1호", memo:"아시아 50 베스트 바 #68 · 금·토 저녁은 예약 권장" },
-    atman:{ name:"Atman Space (三千)", short:"Atman", kind:"바 · 위스키", cat:"drink", ll:[22.625263,120.311718],
-      addr:"링야구 민취안1로 94호", memo:"19:00–02:00 · 조용한 위스키·칵테일 바 — Maltail 대신 선택지" },
-    massage:{ name:"24시 발 마사지 (호텔 도보 5분)", short:"마사지", kind:"웰니스 · 발 마사지", cat:"wellness", ll:[22.622095,120.303401],
-      addr:"신싱구 신톈로 145호", memo:"도보 약 340m · 평점 4.9 24시간 숍(左腳右腳 新田會館) — 주변에 발 마사지 숍이 몰려 있습니다" },
-    ruifeng:{ name:"루이펑 야시장", short:"루이펑", kind:"미식 · 야시장", cat:"food", ll:[22.666071,120.299628],
-      addr:"쭤잉구 위청로 · 난핑로 일대", memo:"금·토·일 영업 / 월·수 휴무 · 12/13(일) 저녁 동선" },
-    gangyuan:{ name:"항원우육면", short:"항원", kind:"미식 · 노포", cat:"food", ll:[22.621090,120.287785],
-      addr:"옌청구 다청가 55호", memo:"10:30–20:00 · 염청구 노포 우육면, 귀국일 점심" }
+    hotel:{ name:"호텔 인디고 가오슝 센트럴파크", short:"호텔", kind:"확정 · 숙소", cat:"stay", ll:[22.624491,120.301423],
+      addr:"신싱구 중산1로 4호 · MRT 중앙공원역 도보권", memo:"3박 숙소 · 도보권에 식당·백화점·이자카야가 모여 있습니다" },
+    kec:{ name:"가오슝 전람관 (KEC)", short:"KEC", kind:"확정 · 학회장", cat:"venue", ll:[22.607874,120.298332],
+      addr:"첸전구 청궁2로 39", memo:"AiCVS · AiCVIM 2026 · 호텔에서 우버 6–8분" },
+
+    /* ── 아래는 모두 아직 정하지 않은 후보 (회색 점) ── */
+    jiusang:{ name:"九桑居酒屋", short:"九桑", kind:"후보 · 이자카야", cat:"food", cand:true, ll:[22.6226232,120.3043988],
+      addr:"신싱구 신톈로 112호", memo:"도보 7분(0.5km) · 17:30–01:30 · 평점 4.9 — 가장 가까운 조용한 이자카야" },
+    shou:{ name:"翔 SHOU 居酒屋", short:"翔", kind:"후보 · 이자카야", cat:"food", cand:true, ll:[22.6204875,120.2980617],
+      addr:"첸진구 신톈로 250-252호", memo:"도보 10분(0.7km) · 18:00–01:00 · 화 휴무 · 가격대 있는 편" },
+    rongshao:{ name:"容燒居酒屋 新興店", short:"容燒", kind:"후보 · 이자카야", cat:"food", cand:true, ll:[22.633688,120.3018708],
+      addr:"신싱구 중산1로 197호", memo:"도보 16분 / 차 8분 · 18:00–02:00 · 자리 넓고 붐비는 편" },
+    yojo:{ name:"酉酒 yojo.bistro", short:"yojo", kind:"후보 · 바", cat:"drink", cand:true, ll:[22.6224818,120.3072708],
+      addr:"신싱구 중샤오1로 22-1호 2층", memo:"도보 12분(0.9km) · 19:00–03:00 · 일·월 휴무" },
+    grams:{ name:"貳拾壹克 21 Grams", short:"21g", kind:"후보 · 바", cat:"drink", cand:true, ll:[22.6318776,120.3025574],
+      addr:"신싱구 중산1로 134호", memo:"도보 14분(0.9km) · 14:00–02:00 · 커피·바·셀렉트숍" },
+    wanglou:{ name:"望樓", short:"望樓", kind:"후보 · 바", cat:"drink", cand:true, ll:[22.6338985,120.3139952],
+      addr:"신싱구 치시엔1로 122호", memo:"차 10분(2.3km) · 11:00–02:00(금·토 03:00)" },
+    loveriver:{ name:"아이허강 · 러브보트 선착장", short:"아이허강", kind:"후보 · 걷기", cat:"sight", cand:true, ll:[22.624208,120.290405],
+      addr:"첸진구 허둥로 176호 인근", memo:"도보 20분(1.3km) · 강변 산책 · 유람선 15:00–22:00" },
+    pier2:{ name:"보얼예술특구", short:"보얼", kind:"후보 · 걷기", cat:"sight", cand:true, ll:[22.6199803,120.2815287],
+      addr:"옌청구 다융로 1호", memo:"차 13분(3.0km) · 10:00–18:00(금·토 20:00) · 항구 산책" },
+    british:{ name:"시즈완 · 영국영사관", short:"영사관", kind:"후보 · 걷기", cat:"sight", cand:true, ll:[22.6188665,120.2668686],
+      addr:"구산구 롄하이로 20호", memo:"차 20분(5.4km) · 10:00–19:00 · 수 휴무 · 언덕 위 전망" },
+    gushan:{ name:"구산 페리 선착장", short:"구산페리", kind:"후보 · 페리", cat:"move", cand:true, ll:[22.619789,120.270056],
+      addr:"구산구 빈하이2로 1호", memo:"호텔에서 차 20분 · 치진섬까지 페리 약 5분" },
+    cijin:{ name:"치진 해산물 거리", short:"치진", kind:"후보 · 걷기", cat:"food", cand:true, ll:[22.612019,120.267770],
+      addr:"치진구 먀오치안로 일대", memo:"구산 페리 5분 · 해산물 거리 · 주말 낮부터 붐빕니다" },
+    ruifeng:{ name:"루이펑 야시장", short:"루이펑", kind:"후보 · 야시장", cat:"food", cand:true, ll:[22.666071,120.299628],
+      addr:"쭤잉구 위청로 · 난핑로 일대", memo:"차 21분(5.4km) · 금·토·일 영업 / 월·수 휴무" },
+    gangyuan:{ name:"항원우육면", short:"항원", kind:"후보 · 미식", cat:"food", cand:true, ll:[22.621090,120.287785],
+      addr:"옌청구 다청가 55호", memo:"도보 24분(1.7km) · 10:30–20:00 · 염청구 노포" },
+    dtf:{ name:"딘타이펑 · 漢神巨蛋 B1", short:"딘타이펑", kind:"후보 · 미식", cat:"food", cand:true, ll:[22.6693706,120.3027479],
+      addr:"쭤잉구 보아이2로 777호 B1", memo:"차 22분(5.7km) · 11:00–21:00" },
+    hanshin:{ name:"漢神百貨 본점", short:"漢神", kind:"후보 · 쇼핑", cat:"shop", cand:true, ll:[22.6193463,120.2960427],
+      addr:"첸진구 성공1로 266-1호", memo:"도보 15분(1.0km) · 11:00–21:30(금·토 22:00) · 지하 식품관" },
+    shinkuchan:{ name:"新堀江商圈", short:"신쿠장", kind:"후보 · 쇼핑", cat:"shop", cand:true, ll:[22.6232575,120.3019022],
+      addr:"신싱구 위헝 일대", memo:"도보 4분(0.3km) · 13:00–23:00 · 잡화·패션" },
+    jiuzhennan:{ name:"舊振南 중정 본점", short:"舊振南", kind:"후보 · 쇼핑", cat:"shop", cand:true, ll:[22.6305323,120.2988122],
+      addr:"첸진구 중정4로 84호", memo:"도보 13분(0.9km) · 10:00–21:00 · 전통과자 선물" },
+    pxmart:{ name:"全聯 PX Mart 부싱점", short:"全聯", kind:"후보 · 쇼핑", cat:"shop", cand:true, ll:[22.622798,120.309407],
+      addr:"신싱구 푸싱2로 260호", memo:"도보 16분(1.1km) · 08:00–23:00 · 주류·간식·마스크팩" },
+    wupaochun:{ name:"吳寶春 (四維店)", short:"吳寶春", kind:"후보 · 쇼핑", cat:"shop", cand:true, ll:[22.6193758,120.3117093],
+      addr:"링야구 스웨이3로 19호", memo:"도보 23분(1.6km) · 08:30–20:00 · 빵·파인애플케이크" },
+    sogo:{ name:"三多商圈 · SOGO", short:"三多", kind:"후보 · 쇼핑", cat:"shop", cand:true, ll:[22.6141341,120.3061175],
+      addr:"첸전구 싼뚜오3로 217호", memo:"도보 21분 / 차 9분 · 11:00–21:30 · 신광삼월과 붙어 있음" },
+    dreammall:{ name:"夢時代 Dream Mall", short:"夢時代", kind:"후보 · 쇼핑", cat:"shop", cand:true, ll:[22.5948656,120.3057541],
+      addr:"첸전구 중화5로 789호", memo:"차 16분(3.9km) · 11:00–22:00 · 대형 몰" }
   };
 
   var DAYS = {
     all:{ label:"전체 거점" },
-    d1:{ label:"12/11 금", date:"12월 11일 금요일 · 도착 & 항구의 밤",
-      note:"09:30 인천 T1 → 11:45 BR145 출발은 지도 범위 밖입니다", loop:true,
-      stops:[{id:"airport",t:"13:55"},{id:"hotel",t:"15:00"},{id:"pier2",t:"16:30"},{id:"bridge",t:"16:30"},{id:"zhangmen",t:"18:00"},{id:"loveriver",t:"19:30"}],
-      tail:{ spot:"hotel", t:"21:30", label:"Pier No.1 루프탑" } },
+    d1:{ label:"12/11 금", date:"12월 11일 금요일 · 도착 & 체크인",
+      note:"공항 → 호텔(확정). 이후는 비워 둔 시간입니다",
+      stops:[{id:"airport",t:"13:55"},{id:"hotel",t:"15:00"}] },
     d2:{ label:"12/12 토", date:"12월 12일 토요일 · 학회 Day 1 & 콩그레스 디너",
-      note:"낮에는 KEC에 머물고 저녁에만 움직입니다", loop:true,
-      stops:[{id:"hotel",t:"07:30"},{id:"kec",t:"08:30"},{id:"maltail",t:"20:30"},{id:"massage",t:"23:00"}],
-      alt:[{ from:"kec", label:"술자리 대신", items:[{id:"atman",t:"20:30"}] }] },
-    d3:{ label:"12/13 일", date:"12월 13일 일요일 · 학회 Day 2 & 치진섬",
-      note:"치진섬은 오전 세션만 듣고 빠지는 선택 동선(점선)입니다", loop:true,
-      stops:[{id:"hotel",t:"07:30"},{id:"kec",t:"09:00"},{id:"ruifeng",t:"19:00"},{id:"loveriver",t:"21:00"}],
-      alt:[{ from:"kec", label:"오전 세션 후 이동 시", items:[{id:"gushan",t:"13:30"},{id:"cijin",t:"13:40"},{id:"cijinlh",t:"14:30"}] }] },
+      note:"호텔 → KEC(확정) · 18:30 디너는 학회 공식(호텔 밖)",
+      stops:[{id:"hotel",t:"07:30"},{id:"kec",t:"08:30"}] },
+    d3:{ label:"12/13 일", date:"12월 13일 일요일 · 학회 Day 2",
+      note:"호텔 → KEC(확정) · 17:20 폐회식",
+      stops:[{id:"hotel",t:"07:30"},{id:"kec",t:"09:00"}] },
     d4:{ label:"12/14 월", date:"12월 14일 월요일 · 귀국",
-      note:"13:15 공항으로 · 15:45 BR172 출발 → 19:40 인천 T1", loop:false,
-      stops:[{id:"hotel",t:"08:00"},{id:"gangyuan",t:"11:30"},{id:"airport",t:"13:15"}] }
+      note:"호텔 → 공항(확정) · 15:45 BR172 → 19:40 인천 T1",
+      stops:[{id:"hotel",t:"08:00"},{id:"airport",t:"13:15"}] }
   };
 
   var mapObj = null, mapTiles = null, mapGroup = null, mapMarkers = {}, mapDay = "all";
@@ -923,9 +975,9 @@
     if (!el) return;
     if (!key || key === "all"){
       var n = Object.keys(SPOTS).length;
-      el.textContent = "거점 " + n + "곳 한눈에 · 점선(주황)은 선택 동선 · 직선은 이동 개념도입니다";
+      el.textContent = "거점 " + n + "곳 · 회색 점은 아직 정하지 않은 후보 · 숙소는 주황 · 교외(E-DA)는 목록에만";
     } else {
-      el.textContent = DAYS[key].date + " · " + DAYS[key].note;
+      el.textContent = DAYS[key].date + " · " + DAYS[key].note + " · 후보 지점은 ‘전체 거점’에서";
     }
   }
 
@@ -941,8 +993,9 @@
       if (key === "all"){
         Object.keys(SPOTS).forEach(function(id){
           var s = SPOTS[id];
-          var icon = id === "hotel" ? pinIcon("숙", "pin--home", 26) : dotIcon(CAT_COLOR[s.cat] || "#2dd4bf");
-          var m = L.marker(s.ll, { icon:icon, title:s.name, zIndexOffset: id === "hotel" ? 600 : 300 });
+          var icon = id === "hotel" ? pinIcon("숙", "pin--home", 26)
+            : (s.cand ? dotIcon("#94a3b8") : dotIcon(CAT_COLOR[s.cat] || "#2dd4bf"));
+          var m = L.marker(s.ll, { icon:icon, title:s.name, zIndexOffset: id === "hotel" ? 600 : (s.cand ? 200 : 300), opacity: s.cand ? 0.85 : 1 });
           m.bindPopup(popupHtml(id), { maxWidth:270, spotId:id });
           m.addTo(mapGroup);
           mapMarkers[id] = m;
@@ -999,7 +1052,7 @@
     if (!key || key === "all"){
       el.innerHTML = Object.keys(CAT_LABEL).map(function(c){
         return '<span class="lg"><i style="background:' + CAT_COLOR[c] + '"></i>' + CAT_LABEL[c] + '</span>';
-      }).join("");
+      }).join("") + '<span class="lg"><i style="background:#94a3b8"></i>후보(그때 정함)</span>';
       altEl.innerHTML = "";
       return;
     }
@@ -1269,11 +1322,26 @@
   function gmap(q){ return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q); }
 
   var PLACES = [
-    { cat:"outdoor", kind:"야외 · 바다", name:"치진섬 해산물 거리 & 등대", badge:["walk","워크인"],
-      desc:"구산 페리 5분. 해산물 거리에서 낮술 한잔, 등대로 이어지는 바닷길 산책.",
+    { cat:"bar", kind:"대화 · 이자카야", name:"九桑居酒屋", badge:["walk","도보 7분"],
+      desc:"호텔에서 가장 가까운 조용한 이자카야. 17:30–01:30, 평점 4.9 · 가격 보통 — 셋이 앉아 이야기하기 좋은 1순위.",
+      map:"Jiu Sang Izakaya Restaurant, Kaohsiung" },
+    { cat:"bar", kind:"대화 · 이자카야", name:"翔 SHOU 居酒屋", badge:["walk","도보 10분"],
+      desc:"목조 인테리어에 테이블 간격이 넓은 편. 18:00–01:00, 화 휴무 · 가격대는 조금 있는 편.",
+      map:"翔 SHOU 居酒屋 高雄" },
+    { cat:"bar", kind:"대화 · 이자카야", name:"容燒居酒屋 新興店", badge:["book","전화 확인"],
+      desc:"도보 16분 / 차 8분. 18:00–02:00, 평점 4.9(리뷰 2,193) — 자리가 넓은 대신 붐비는 편이라 미리 확인.",
+      map:"Rongshao Izakaya Kaohsiung Xinxing" },
+    { cat:"bar", kind:"바 · 로컬", name:"酉酒 yojo.bistro", badge:["walk","도보 12분"],
+      desc:"19:00–03:00, 일·월 휴무. 작은 로컬 바 — 12/12(토)에 열고 12/13(일)은 쉽니다.",
+      map:"酉酒.yojo.bistro 高雄" },
+    { cat:"bar", kind:"바 · 로컬", name:"貳拾壹克 21 Grams", badge:["walk","도보 14분"],
+      desc:"커피·바·셀렉트숍. 14:00–02:00 — 낮에 앉았다가 그대로 이어가기 좋습니다.",
+      map:"貳拾壹克 21 Grams 高雄" },
+    { cat:"outdoor", kind:"야외 · 바다", name:"치진섬 해산물 거리 & 등대", badge:["walk","페리 5분"],
+      desc:"구산 페리 5분. 해산물 거리에서 한 끼, 등대로 이어지는 바닷길 산책 — 경치 코스와 식사를 같이.",
       map:"旗津 海產街" },
     { cat:"outdoor", kind:"야외 · 항구", name:"보얼예술특구 & 대강교", badge:["walk","워크인"],
-      desc:"항구 창고를 개조한 예술구. 대강교에서 노을과 야경이 이어집니다.",
+      desc:"항구 창고를 개조한 예술구. 대강교에서 노을과 야경이 이어집니다 — 해 질 무렵이 좋습니다.",
       map:"駁二藝術特區" },
     { cat:"outdoor", kind:"야외 · 강변", name:"아이허강변 르차오 포차", badge:["walk","노천"],
       desc:"강바람 맞으며 열炒와 맥주. 해 질 무렵부터 자리가 찹니다.",
@@ -1281,30 +1349,31 @@
     { cat:"outdoor", kind:"야외 · 유람선", name:"아이허강 Love Boat 유람선", badge:["ticket","현장 발권"],
       desc:"15:00–22:00 현장 발권. 짧게 강을 도는 야경 코스.",
       map:"愛河 愛之船" },
-    { cat:"bar", kind:"바 · 루프탑", name:"Pier No.1 (호텔 15층)", badge:["walk","워크인 전용"],
-      desc:"호텔 인디고 루프탑. 슬리퍼·비치웨어는 입장 불가 — 스마트 캐주얼.",
-      map:"Pier No.1 Hotel Indigo Kaohsiung" },
-    { cat:"bar", kind:"바 · 크래프트비어", name:"장먼 브루잉 보얼점", badge:["walk","워크인"],
-      desc:"항구 앞 야외 좌석. 대만 크래프트비어를 종류별로 맛볼 수 있습니다.",
-      map:"掌門精釀 駁二" },
-    { cat:"bar", kind:"바 · 싱글몰트", name:"Maltail", badge:["book","예약 권장"],
-      desc:"아시아 50 베스트 바 #68. 금·토 저녁은 미리 자리를 잡아 두세요.",
-      map:"Maltail 高雄", book:"https://inline.app/booking/maltail/maltail" },
-    { cat:"bar", kind:"바 · 위스키", name:"Atman Space (三千)", badge:["book","예약 권장"],
-      desc:"19:00–02:00. 조용한 위스키·칵테일 바 — 대화하기 좋은 톤.",
-      map:"Atman Space 三千 高雄" },
     { cat:"food", kind:"미식 · 야시장", name:"루이펑 야시장", badge:["walk","워크인"],
-      desc:"금·토·일 영업 / 월·수 휴무. 12/13(일) 저녁 동선에 맞습니다.",
+      desc:"금·토·일 영업 / 월·수 휴무. 호텔에서 차 21분 — 시간이 남을 때.",
       map:"瑞豐夜市" },
-    { cat:"food", kind:"미식 · 노포", name:"항원우육면", badge:["walk","워크인"],
-      desc:"10:30–20:00. 염청구 노포 우육면 — 귀국일 점심.",
+    { cat:"food", kind:"미식 · 노포", name:"항원우육면", badge:["walk","도보 24분"],
+      desc:"10:30–20:00. 염청구 노포 우육면 — 귀국일 점심 후보.",
       map:"港園牛肉麵" },
     { cat:"food", kind:"미식 · 아침", name:"싱룽쥐 탕바오", badge:["walk","워크인"],
       desc:"04:30–11:30, 월 휴무. 새벽·아침에 줄 서는 탕바오.",
       map:"興隆居" },
     { cat:"wellness", kind:"웰니스 · 마사지", name:"활력족 24시 발 마사지", badge:["book","예약 권장"],
-      desc:"학회 끝난 밤에 다리 풀기. 24시간 운영.",
-      map:"高雄 24小時 腳底按摩" }
+      desc:"학회 끝난 밤에 다리 풀기. 24시간 운영 — 개인 자유시간에.",
+      map:"高雄 24小時 腳底按摩" },
+    /* 시끄럽고 가격대 있는 곳 — 참고용으로만 남깁니다 */
+    { cat:"bar", kind:"바 · 루프탑", name:"Pier No.1 (호텔 15층)", badge:["walk","워크인 전용"],
+      desc:"호텔 루프탑이라 가장 편하지만 음악 소리가 크고 가격대가 있습니다 — 조용한 대화 자리로는 맞지 않아 이번 일정에서는 뺐습니다.",
+      map:"Pier No.1 Hotel Indigo Kaohsiung" },
+    { cat:"bar", kind:"바 · 싱글몰트", name:"Maltail", badge:["book","예약 권장"],
+      desc:"아시아 50 베스트 바. 금·토 저녁은 붐비고 가격대가 있습니다 — 이번 회의 자리에서는 뺐습니다.",
+      map:"Maltail 高雄", book:"https://inline.app/booking/maltail/maltail" },
+    { cat:"bar", kind:"바 · 위스키", name:"Atman Space (三千)", badge:["book","예약 권장"],
+      desc:"19:00–02:00, 도보 18분. 조용한 쪽이지만 1잔 가격대가 있습니다 — 후보에서 뺐습니다.",
+      map:"Atman Space 三千 高雄" },
+    { cat:"bar", kind:"바 · 크래프트비어", name:"장먼 브루잉 보얼점", badge:["walk","워크인"],
+      desc:"항구 앞 야외 좌석 크래프트비어. 보얼 쪽으로 나들이할 때 묶기 좋습니다.",
+      map:"掌門精釀 駁二" }
   ];
 
   var CATS = [
@@ -1408,6 +1477,128 @@
     renderGifts(btn.dataset.gcat);
   });
 
+  /* ── 할 일 목록 (시각 없이, 셋이 그때 정하는 후보) ── */
+  var TODO_KEY = "kaohsiung2026:todo:v1";
+  var TODO = [
+    { id:"meal", title:"셋이 함께 · 식사", sub:"호텔 기준 · 시각 없이 후보만", items:[
+      { id:"jiusang", name:"九桑居酒屋", meta:"도보 7분(0.5km) · 17:30–01:30 · 평점 4.9 · 가격 보통",
+        why:"호텔에서 가장 가까운 조용한 이자카야 — 첫날 저녁 회의 자리로 가장 부담이 적습니다.",
+        map:"Jiu Sang Izakaya Restaurant, Kaohsiung" },
+      { id:"rongshao", name:"容燒居酒屋 新興店", meta:"도보 16분 · 차 8분 · 18:00–02:00 · 평점 4.9(리뷰 2,193)",
+        why:"자리가 넓어 셋이 앉기 편한 대신 붐비는 편 — 미리 전화로 확인하는 쪽이 안전합니다.",
+        map:"Rongshao Izakaya Kaohsiung Xinxing" },
+      { id:"shou", name:"翔 SHOU 居酒屋", meta:"도보 10분(0.7km) · 18:00–01:00 · 화 휴무 · 가격대 있는 편",
+        why:"목조 인테리어에 테이블 간격이 넓어 이야기하기 좋습니다. 값은 조금 높습니다.",
+        map:"翔 SHOU 居酒屋 高雄" },
+      { id:"gangyuan", name:"항원우육면 (港園牛肉麵)", meta:"도보 24분(1.7km) · 10:30–20:00 · 노포",
+        why:"염청구 우육면 — 귀국일 점심 후보. 공항 가는 방향과 반대라 따로 시간을 내야 합니다.",
+        map:"港園牛肉麵 高雄" },
+      { id:"dtf", name:"딘타이펑 (漢神巨蛋 B1)", meta:"차 22분(5.7km) · 11:00–21:00",
+        why:"호텔 앞 漢神百貨 본점이 아니라 漢神巨蛋 쪽입니다 — 학회가 끝난 저녁에 차로 다녀오는 코스.",
+        map:"Din Tai Fung Kaohsiung Branch" },
+      { id:"kec", name:"학회 점심 · 三多商圈 백화점 식당가", meta:"KEC 도보 20분 · 차 8분 · 11:00–21:30",
+        why:"SOGO·신광삼월 식당가에서 고르면 됩니다. KEC 도보 14분 비스트로 耶魯小鎮은 토·일 점심 영업(일요일은 15:30까지).",
+        map:"Far Eastern Sogo Kaohsiung Store" }
+    ]},
+    { id:"drink", title:"셋이 함께 · 술 한잔", sub:"조용히 앉아 이야기하는 쪽 우선",
+      note:"Pier No.1(호텔 15층)·Maltail·Atman Space — 시끄럽고 가격대가 있어 이번 회의 자리에서는 뺐습니다.",
+      items:[
+      { id:"yojo", name:"酉酒 yojo.bistro", meta:"도보 12분(0.9km) · 19:00–03:00 · 일·월 휴무 · 평점 5.0",
+        why:"작은 로컬 바 — 12/12(토)은 열고 12/13(일)은 쉽니다. 디너 뒤 토요일 밤 후보.",
+        map:"酉酒.yojo.bistro 高雄" },
+      { id:"grams", name:"貳拾壹克 21 Grams", meta:"도보 14분(0.9km) · 14:00–02:00 · 평점 4.9",
+        why:"커피·바·셀렉트숍이 함께 있는 가게 — 낮에 앉았다가 그대로 이어가기 좋습니다.",
+        map:"貳拾壹克 21 Grams 高雄" },
+      { id:"wanglou", name:"望樓", meta:"차 10분(2.3km) · 11:00–02:00(금·토 03:00) · 평점 4.8",
+        why:"호텔에서 조금 떨어진 로컬 바. 차를 부를 생각이면 후보.",
+        map:"望樓 高雄 七賢一路" },
+      { id:"jiusang2", name:"九桑居酒屋 (식사 겸)", meta:"도보 7분 · 17:30–01:30",
+        why:"밥을 먹고 그대로 앉아 이야기하기 좋은 구조 — 식사 목록과 같은 곳입니다.",
+        map:"Jiu Sang Izakaya Restaurant, Kaohsiung" }
+    ]},
+    { id:"walk", title:"셋이 함께 · 경치 보며 걷기", sub:"이동 부담 적은 순", items:[
+      { id:"river", name:"아이허강 강변 산책", meta:"도보 20분(1.3km) · 시간 제한 없음",
+        why:"호텔에서 걸어 나가 강변을 따라 걷는 코스 — 가장 부담이 적습니다.",
+        map:"愛河 高雄" },
+      { id:"pier2", name:"보얼예술특구 · 가오슝 항구", meta:"차 13분(3.0km) · 10:00–18:00(금·토 20:00)",
+        why:"창고를 개조한 예술구와 항구 — 해 질 무렵이 좋습니다.",
+        map:"駁二藝術特區" },
+      { id:"british", name:"시즈완 · 영국영사관", meta:"차 20분(5.4km) · 10:00–19:00 · 수 휴무",
+        why:"언덕 위 영사관에서 바다와 항구를 내려다봅니다 — 걷는 거리는 짧고 경사가 있습니다.",
+        map:"打狗英國領事館 西子灣" },
+      { id:"cijin", name:"치진섬 (페리)", meta:"구산 페리까지 차 20분 + 페리 5분 · 언제든",
+        why:"페리 타는 것부터가 코스 — 해산물 거리와 등대 산책. 차로 직접 들어가면 40분 우회합니다.",
+        map:"旗津 海產街" },
+      { id:"lotus", name:"롄츠탄 (호수)", meta:"차 28분(7.5km)",
+        why:"호수를 한 바퀴 걷는 코스. 이동이 길어 시간이 남을 때만.",
+        map:"蓮池潭 高雄" }
+    ]},
+    { id:"shop", title:"쇼핑할 만한 곳", sub:"가족·주변 사람 선물용 · 품목은 ‘선물’ 탭", items:[
+      { id:"shinkuchan", name:"新堀江商圈", meta:"도보 4분(0.3km) · 13:00–23:00",
+        why:"호텔 바로 앞 상권 — 잡화·액세서리·길거리 간식. 선물보다는 가볍게 구경하는 쪽.",
+        map:"新堀江商圈" },
+      { id:"hanshin", name:"漢神百貨 본점", meta:"도보 15분(1.0km) · 11:00–21:30(금·토 22:00)",
+        why:"지하 식품관에서 고산 우롱차·과자·화장품을 한 번에. 주류는 여기보다 全聯·주류 매장이 편합니다.",
+        map:"HANSHIN Department Store, Chenggong 1st Rd, Kaohsiung" },
+      { id:"jiuzhennan", name:"舊振南 중정 본점", meta:"도보 13분(0.9km) · 10:00–21:00",
+        why:"전통과자(鳳梨酥·綠豆椪) — 포장이 단정해 직장·지인 선물로 좋습니다. 漢神巨蛋 B1에도 매장이 있습니다.",
+        map:"Jiu Zhen Nan Kaohsiung ZhongZheng Main Store" },
+      { id:"pxmart", name:"全聯 PX Mart 부싱점", meta:"도보 16분(1.1km) · 08:00–23:00",
+        why:"카발란 위스키·망고젤리·마스크팩을 한 번에 — ‘선물’ 탭 품목 대부분이 여기서 해결됩니다.",
+        map:"PX Mart - Kaohsiung Fusing" },
+      { id:"wupaochun", name:"吳寶春 (四維店)", meta:"도보 23분(1.6km) · 08:30–20:00",
+        why:"빵·파인애플케이크 — 아침에 들러 사 두기 좋습니다. 유통기한이 짧습니다.",
+        map:"Wu Pao Chun Bakery, Siwei 3rd Rd, Kaohsiung" },
+      { id:"sogo", name:"三多商圈 (SOGO·신광삼월)", meta:"도보 21분 · 차 9분(1.4km) · 11:00–21:30(신광삼월 22:00)",
+        why:"백화점 두 곳이 붙어 있어 브랜드 잡화와 식품관을 함께 봅니다. 학회장에서도 차 8분.",
+        map:"Far Eastern Sogo Kaohsiung Store" },
+      { id:"dreammall", name:"夢時代 Dream Mall", meta:"차 16분(3.9km) · 11:00–22:00",
+        why:"대형 몰 — 패밀리 브랜드·캐릭터 굿즈. 비 오는 날 대안.",
+        map:"Dream Mall/ Uni-president Dept. Store Kaohsiung" },
+      { id:"eda", name:"義大世界 Outlet", meta:"차 34분(21.3km) · 11:00–22:00",
+        why:"아울렛이지만 왕복에 반나절 — 이번 일정에는 무리입니다. 지도에는 넣지 않았습니다.",
+        map:"E-DA OUTLET MALL, Kaohsiung" },
+      { id:"sunnyhills", name:"써니힐 펑리수 (보얼점)", meta:"차 13분(2.7km) · 보얼예술특구 매장",
+        why:"‘선물’ 탭의 펑리수 — 유통기한이 짧아 마지막 날 사는 편. 보얼 나들이와 묶으면 좋습니다.",
+        map:"微熱山丘 高雄" }
+    ]}
+  ];
+
+  var todoState = {};
+  try {
+    var todoRaw = localStorage.getItem(TODO_KEY);
+    if (todoRaw) JSON.parse(todoRaw).forEach(function(id){ todoState[id] = true; });
+  } catch(e){}
+
+  var todoBox = document.getElementById("todoGroups");
+  todoBox.innerHTML = TODO.map(function(g){
+    return '<div class="sec-h"><h2>' + esc(g.title) + '</h2><span>' + esc(g.sub) + '</span></div>' +
+      '<ul class="todo">' + g.items.map(function(it){
+        var id = g.id + "-" + it.id;
+        var on = !!todoState[id];
+        return '<li class="todo__i' + (on ? ' done' : '') + '">' +
+          '<label for="td-' + id + '">' +
+            '<input type="checkbox" id="td-' + id + '" data-id="' + id + '"' + (on ? ' checked' : '') + '>' +
+            '<span class="box"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>' +
+          '</label>' +
+          '<div><b>' + esc(it.name) + '</b><span class="meta">' + esc(it.meta) + '</span>' +
+            '<p>' + esc(it.why) + '</p>' +
+            (it.map ? '<a class="map" href="' + gmap(it.map) + '" target="_blank" rel="noopener">구글맵 ↗</a>' : '') +
+          '</div></li>';
+      }).join("") + '</ul>' +
+      (g.note ? '<p class="note">' + esc(g.note) + '</p>' : '');
+  }).join("");
+
+  todoBox.addEventListener("change", function(e){
+    var inp = e.target;
+    if (!inp || inp.type !== "checkbox") return;
+    todoState[inp.dataset.id] = inp.checked;
+    var li = inp.closest(".todo__i");
+    if (li) li.classList.toggle("done", inp.checked);
+    var ids = Object.keys(todoState).filter(function(k){ return todoState[k]; });
+    try { localStorage.setItem(TODO_KEY, JSON.stringify(ids)); } catch(err){}
+  });
+
   /* ── checklist ── */
   var CHECK_KEY = "kaohsiung2026:checklist:v1";
   var GROUPS = [
@@ -1415,16 +1606,16 @@
       { id:"livestock", t:"축산관계자 출국신고", d:"ARS 1670-2870 · 출국 전 전화 신고" },
       { id:"checkin", t:"에바항공 모바일 체크인", d:"12/9(수) 11:45 오픈 · 3인 함께 체크인" },
       { id:"esim", t:"해외 데이터 eSIM 구매·세팅", d:"유효기간 1년 · 잔여 데이터 이월되는 eSIM" },
-      { id:"cash", t:"대만 달러(NTD) 현금 준비", d:"공식 디너 NT$2,310 + 치진섬·야시장·이지카드 충전" },
+      { id:"cash", t:"대만 달러(NTD) 현금 준비", d:"현지 디너 결제분 + 교통·이지카드 충전" },
       { id:"passport", t:"여권 유효기간 확인", d:"출국일 기준 6개월 이상 — 2027-06-11 이후까지" },
-      { id:"booking", t:"1차 바·식당 사전 예약", d:"Maltail 금·토 저녁 등 필요 시" }
+      { id:"booking", t:"1차 바·식당 사전 예약", d:"‘할 일’ 탭 후보 중 이자카야·딘타이펑 등 필요 시" }
     ]},
     { id:"pack", title:"짐 챙기기 / 준비물", items:[
       { id:"passport-carry", t:"여권", d:"모바일 탑승권과 함께 항상 몸에" },
       { id:"adapter", t:"110V 멀티어댑터(돼지코)", d:"대만은 110V / A형 — 한국 220V 플러그 그대로는 안 됩니다" },
       { id:"battery", t:"보조배터리(기내 반입)", d:"20,000mAh 이하 · 위탁 수하물 불가" },
       { id:"layer", t:"가벼운 가을 겉옷·가디건, 선글라스", d:"낮 24–26°C / 밤 17–18°C — 일교차 대비" },
-      { id:"shoes", t:"스마트 캐주얼 신발", d:"Pier No.1 루프탑은 슬리퍼·비치웨어 입장 불가" },
+      { id:"shoes", t:"스마트 캐주얼 신발", d:"학회·호텔 디너 기준 · 오래 걸어도 편한 것" },
       { id:"meds", t:"상비약·개인 위생용품", d:"치진섬 페리 대비 멀미약 포함" },
       { id:"docs", t:"학회 등록 확인증 · 명함", d:"현장 데스크·해외 연자 교류용" }
     ]}
