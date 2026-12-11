@@ -273,6 +273,26 @@
   }
   .brk--big{background:linear-gradient(100deg,var(--sun-soft),transparent);color:var(--sun);border-style:solid}
   .legend{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 16px}
+  /* 룸별 스트림 카드 */
+  .streamcard{
+    padding:13px 14px 11px;margin:0 0 14px;border-radius:14px;
+    background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow-sm);
+  }
+  .streamcard__kick{
+    margin:0;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);
+  }
+  .stgrid{margin-top:8px}
+  .strow{
+    display:grid;grid-template-columns:50px minmax(0,1fr) minmax(0,1fr);gap:9px;align-items:start;
+    padding:7px 0;border-top:1px dashed var(--line);font-size:12px;line-height:1.45;color:var(--text);
+  }
+  .strow:first-child{border-top:0}
+  .strow--one{grid-template-columns:50px minmax(0,1fr)}
+  .strow .room{justify-self:start;margin-top:1px}
+  .st__c b,.st__one b{display:block;font-size:9.5px;font-weight:800;letter-spacing:.06em;color:var(--muted);margin-bottom:1px}
+  .st__one{color:var(--muted)}
+  .item--cont{align-items:center;gap:7px;opacity:.72}
+  .item--cont .c{font-size:11.5px;line-height:1.45;color:var(--muted)}
   .note{
     margin-top:16px;padding:12px 14px;border-radius:12px;font-size:12.5px;line-height:1.55;
     background:var(--card-2);border:1px solid var(--line);color:var(--muted);
@@ -968,7 +988,8 @@
       <h3>링크 모음</h3>
       <ul class="lnk">
         <li><a href="https://drive.google.com/file/d/1Ppe6ZvZc8ZneyWmk2H93F7_C9bV58dNc/view" target="_blank" rel="noopener"><span><b>초록집(Proceeding) PDF</b><small>인쇄물은 나오지 않습니다 · 전자파일, 현장 USB로도 받을 수 있습니다</small></span><i>열기 ↗</i></a></li>
-        <li><a href="https://www.aicvs-aicvim2026.tw/?action=program" target="_blank" rel="noopener"><span><b>공식 프로그램</b><small>학회 홈페이지 세션 시간표</small></span><i>열기 ↗</i></a></li>
+        <li><a href="https://www.aicvs-aicvim2026.tw/?action=program" target="_blank" rel="noopener"><span><b>공식 프로그램 · Day 1</b><small>12/12(토) 세션 시간표</small></span><i>열기 ↗</i></a></li>
+        <li><a href="https://www.aicvs-aicvim2026.tw/?action=program&amp;id=7" target="_blank" rel="noopener"><span><b>공식 프로그램 · Day 2</b><small>12/13(일) 세션 시간표</small></span><i>열기 ↗</i></a></li>
         <li><a href="https://reurl.cc/9xz5gd" target="_blank" rel="noopener"><span><b>프로그램 &amp; 회장 지도</b><small>전시장 배치와 세션장 위치</small></span><i>열기 ↗</i></a></li>
         <li><a href="https://www.kecc.com.tw/en-us/traffic" target="_blank" rel="noopener"><span><b>KEC 교통·주차 안내</b><small>KEC 공식 · 오시는 길과 주차</small></span><i>열기 ↗</i></a></li>
         <li><a href="https://mice.meettaiwan.com/meettaiwan/bizfuncard/en-US/EHB/EHB001/Publicity/d05a1cd2-cbf6-48b7-964c-b941c9d40f89" target="_blank" rel="noopener"><span><b>BIZ Fun Card 럭키드로우</b><small>NT$2,000 바우처 응모 · 12/12(토) 18:00 마감</small></span><i>응모 ↗</i></a></li>
@@ -982,9 +1003,10 @@
       <button role="tab" data-day="day1" aria-selected="true">12/12 (토)<small>Day 1 · 개회식</small></button>
       <button role="tab" data-day="day2" aria-selected="false">12/13 (일)<small>Day 2 · 폐회식</small></button>
     </div>
+    <div id="streams"></div>
     <div class="legend" id="legend"></div>
     <div id="program"></div>
-    <p class="note">세션 시간은 AiCVS 공식 프로그램표 기준입니다. 등록 08:20 시작과 갈라 디너(17:30 입장 · 18:00 착석, 305호)는 사무국 최종 안내 메일을 반영했습니다. 룸 번호(301A·302a·302b·303a·304a·304b)는 프로그램표 표기를 그대로 따랐습니다.</p>
+    <p class="note">AiCVS 공식 프로그램표(2026-12-12 확인) 기준입니다 — Day 1은 <b>?action=program</b>, Day 2는 <b>?action=program&amp;id=7</b>. 등록은 사무국 안내대로 08:20부터(표에는 8:30) 시작하고, 갈라 디너는 17:30 입장 · 18:00 착석 · 305호입니다. 룸은 301a · 302a · 302b · 302e · 303a · 304a · 304b 일곱 곳이며, 표에서 두 시간 칸에 걸쳐 있는 세션은 ‘앞 세션 그대로 이어짐’ 줄로 표시했습니다.</p>
   </section>
 
   <!-- ───────── 선물 추천 ───────── -->
@@ -1490,7 +1512,11 @@
   renderCountdown(); renderClock();
   setInterval(renderClock, 30000);
 
-  /* ── program data ── */
+  /* ── program data ──
+     출처: AiCVS & AiCVIM Joint Congress 2026 공식 프로그램표
+     Day 1 https://www.aicvs-aicvim2026.tw/?action=program
+     Day 2 https://www.aicvs-aicvim2026.tw/?action=program&id=7   (2026-12-12 확인)
+     표에서 두 시간 칸에 걸쳐 있는 세션은 아래 칸에 '이어서' 줄(K)로 표시했습니다. */
   var TRACK_CLASS = {
     "외과":"t-surg","정형":"t-surg","MIS·IVR":"t-mis","내과":"t-med","순환기":"t-cardio","종양":"t-onco",
     "신경":"t-neuro","마취":"t-anes","범아시아":"t-pan","기도":"t-air","중국어":"t-cn",
@@ -1498,8 +1524,28 @@
   };
   var TRACK_LABEL = {
     "외과":"외과 AiCVS","정형":"정형","MIS·IVR":"MIS·IVR","내과":"내과 AiCVIM","순환기":"순환기","종양":"종양",
-    "신경":"신경","뇌신경외과":"뇌신경외과","마취":"마취","범아시아":"범아시아","기도":"기도","중국어":"중국어",
-    "일반":"일반연제","특별":"특별"
+    "신경":"신경","마취":"마취","범아시아":"범아시아","기도":"기도","중국어":"중국어",
+    "일반":"구연발표","특별":"특별"
+  };
+
+  /* 룸별 스트림 — 오전 / 오후 구성 */
+  var STREAMS = {
+    day1: [
+      { room:"301a", am:"종양 (중국어)", pm:"순환기 (중국어)" },
+      { room:"304a", am:"기조강연 · 최소침습외과 MIS (AiCVS · 영어)", pm:"기도 질환 Airway (AiCVS · 영어)" },
+      { room:"304b", am:"순환기 Cardiology (AiCVIM · 영어)", pm:"영양 · FIP (AiCVIM · 영어)" },
+      { room:"302a", am:"AiCVS 구연발표 (영어)", pm:"AiCVS 구연발표 (영어)" },
+      { room:"303a", am:"AiCVIM 구연발표 (영어)", pm:"AiCVIM 구연발표 (영어)" },
+      { room:"302b", note:"런치톡 · 12:30–14:00 · 수의 뇌전증 임상 증례 (중국어)" }
+    ],
+    day2: [
+      { room:"301a", am:"외과 · 비뇨기 (중국어 · AI 자막)", pm:"순환기 (영어 + 중국어)" },
+      { room:"304a", am:"외과 합병증의 정의 (AiCVS · 영어)", pm:"마취 · 외과 교육 시스템 (AiCVS · 영어)" },
+      { room:"304b", am:"종양학 (AiCVIM · 영어)", pm:"내과학 (AiCVIM · 영어)" },
+      { room:"302a", am:"AiCVS 구연발표 (영어)", pm:"AiCVS 구연발표 (영어)" },
+      { room:"302b", am:"신경학 (AiCVIM · 영어)", pm:"Dry Lab(→ 302e) · 특별강연 (중국어)" },
+      { room:"303a", am:"AiCVIM 구연발표 (영어)", pm:"AiCVIM 구연발표 (영어)" }
+    ]
   };
 
   function I(room, track, title, who){
@@ -1509,98 +1555,124 @@
     return { t: time, brk: true, title: title, cls: cls || "" };
   }
   function S(time, items){ return { t: time, items: items }; }
+  function K(rooms, text){ return { cont: true, room: rooms, title: text || "앞 세션 그대로 이어짐" }; }
 
   var PROGRAM = {
     day1: [
-      B("08:20 – 09:00", "등록 시작 · 개회식"),
+      B("08:20 – 08:50", "등록 시작 · 메일 QR(또는 등록번호)로 명찰 수령"),
+      S("08:50 – 09:00", [
+        I("304a","특별","개회식 · Welcome Ceremony (AiCVS)",""),
+        I("304b","특별","개회식 · Welcome Ceremony (AiCVIM)","")
+      ]),
       S("09:00 – 09:45", [
-        I("301A","외과","기조강연 · Plan, Print, Perform: 정형외과 기술 혁신","Dr. Po-Yen Chou"),
-        I("304a","순환기","심장 영상진단","Dr. I-Jung Chi"),
-        I("302a","내과","","")
+        I("301a","종양|중국어","개·고양이 메트로놈 항암치료, 근거 리뷰","Shang-Lin Wang 王尚麟 (Royal Canin)"),
+        I("304a","외과","기조강연 · Plan, Print, Perform: 정형외과 기술의 재정의","Dr. Po-Yen Chou · 패널 Cheng-Shu Chung, Ching-Ho Wu, Sun Young Kim"),
+        I("304b","순환기","심장 영상진단: 심초음파 · 혈관조영 등","Dr. I-Jung Chi"),
+        I("303a","일반","신경학 · 내과학 I (구연발표)","AiCVIM 구연발표 · 영어")
       ]),
       S("09:45 – 10:30", [
-        I("301A","MIS·IVR","","Dr. Darren Sihn"),
-        I("304b","정형","",""),
-        I("302a","내과","",""),
-        I("303a","뇌신경외과","","")
+        I("304a","MIS·IVR","수의학에서의 로봇 수술","Dr. Darren Sihn"),
+        I("302a","일반","정형외과 I (구연발표)","AiCVS 구연발표 · 영어"),
+        K("301a · 304b · 303a", "앞 세션 그대로 이어짐 (10:30까지)")
       ]),
-      B("10:30 – 11:00", "커피 브레이크"),
+      B("10:30 – 11:00", "커피 브레이크 & 포스터"),
       S("11:00 – 11:45", [
-        I("301A","MIS·IVR","복강경 담낭절제술의 합병증","Dr. Hiroo Kanai"),
-        I("301A","MIS·IVR","간절제 · 글리슨 접근법","Dr. Ikuya Ehara"),
-        I("301A","MIS·IVR","EHBO 경피적 담도 스텐트","Dr. Ko Kadowaki"),
-        I("304a","순환기","혈역학 · 심전도 판독","Dr. I-Jung Chi"),
-        I("","일반","정형(304b) · 내과(302a) · 뇌신경외과(303a)","")
+        I("301a","종양|중국어","종양 환자의 흔한 임상 상황과 의사결정","Shang-Lin Wang 王尚麟 (Royal Canin)"),
+        I("304a","MIS·IVR","복강경 담낭절제술, 합병증에서 배우기","Dr. Hiroo Kanai"),
+        I("304a","MIS·IVR","복강경 간절제의 글리슨 접근법","Dr. Ikuya Ehara"),
+        I("304a","MIS·IVR","간외 담도 폐쇄(EHBO) 경피적 담도 스텐트","Dr. Ko Kadowaki"),
+        I("304b","순환기","생체신호 판독: 혈역학 · 심전도 등","Dr. I-Jung Chi"),
+        I("302a","일반","정형외과 II · 신경외과 · 고양이 협착증 관리 (구연발표)","AiCVS 구연발표 · 영어"),
+        I("303a","일반","내과학 II (구연발표)","AiCVIM 구연발표 · 영어")
       ]),
       S("11:45 – 12:30", [
-        I("301A","MIS·IVR","패널 토론",""),
-        I("","일반","정형 · 신경내과 · 뇌신경외과","")
+        I("304a","MIS·IVR","MIS 패널 토론","I-Ying Chen (Taiwan) · Grace Pei-chun Lai (Taiwan) · Krishaporn Kradangnga (Thailand)"),
+        K("301a · 302a · 303a · 304b", "앞 세션 그대로 이어짐 (12:30까지)")
       ]),
-      B("12:30 – 13:30", "점심 & 포스터"),
+      B("12:30 – 13:30", "점심 & 포스터 · 도시락은 복도 양끝(1번·33번 부스 옆), 채식은 등록 데스크"),
+      S("12:30 – 14:00", [
+        I("302b","특별|중국어","런치톡 · 수의 뇌전증 임상 증례 (Clinical Cases in Veterinary Epilepsy)","Chyong-Ying Tsai 蔡瓊英 · Chi-Te Yu 余際德 (Boehringer Ingelheim)")
+      ]),
       S("13:30 – 14:15", [
-        I("301A","순환기|중국어","2026 MMVD: EPIC 이후 10년","Dr. I-Jung Chi")
+        I("301a","순환기|중국어","2026 MMVD: EPIC 10년 후 무엇이 달라졌나","Dr. I-Jung Chi 齊奕榮"),
+        I("304b","내과","영양 치료 전략: 신장질환을 예로","Chih-Fan Chiang"),
+        I("302a","특별","AiCVS 이사회","12:40–14:15"),
+        I("303a","특별","AiCVIM 이사회","12:40–14:15")
       ]),
       S("14:15 – 15:00", [
-        I("304a","기도","단두종 · 소형견 기도 질환","Dr. Nai-Chieh Liu"),
-        I("304b","내과","FIP 라운드테이블",""),
-        I("","일반","연부외과(302a) · 종양과(303a)","")
+        I("304a","기도","BOAS를 넘어: 단두종 · 소형견 상부기도 질환 다시 보기","Dr. Nai-Chieh Liu"),
+        I("302a","일반","심혈관 · 흉부외과 (구연발표)","AiCVS 구연발표 · 영어"),
+        K("301a · 304b", "앞 세션 그대로 이어짐 (15:00까지)")
       ]),
-      B("15:00 – 15:30", "커피 브레이크"),
+      B("15:00 – 15:30", "커피 브레이크 & 포스터"),
       S("15:30 – 16:15", [
-        I("301A","순환기|중국어","고양이 심장질환","Dr. I-Jung Chi"),
-        I("304a","기도","단두종 기도 질환","Dr. Hiroki Sano"),
-        I("304b","내과","FIP 라운드테이블",""),
-        I("","일반","연부외과 · 종양과","")
+        I("301a","순환기|중국어","2026 고양이 심장질환: 임상 팁 · 논란 · 남은 과제","Dr. I-Jung Chi 齊奕榮"),
+        I("304a","기도","작은 기도, 큰 도전: 단두종 · 소형견 마취 전략","Dr. Hiroki Sano"),
+        I("304b","내과","FIP 임상 포럼","Dr. Masahiko Sato · Dr. Miyoko Saito · Dr. Intan Nur Fatiha Shafie · Dr. Tassanee Jaroensong"),
+        I("302a","일반","담낭 · 위장관 외과 (구연발표)","AiCVS 구연발표 · 영어"),
+        I("303a","일반","종양학 (구연발표)","AiCVIM 구연발표 · 영어")
       ]),
       S("16:15 – 17:00", [
-        I("304a","기도","패널 토론",""),
-        I("","일반","연부외과 · 종양과","")
+        I("304a","기도","기도 질환 패널 토론 (단두종 · 소형견)","Pin-Chen Liu (Taiwan) · Atsushi Fujita (Japan)"),
+        K("301a · 302a · 303a · 304b", "앞 세션 그대로 이어짐 (17:00까지)")
       ]),
-      B("17:30 – 20:00", "갈라 디너 · KEC 3층 305호 (17:30 입장 · 18:00 착석)", "brk--big")
+      B("17:30 – 20:30", "갈라 디너 · KEC 3층 305호 (17:30 입장 · 18:00 착석)", "brk--big")
     ],
     day2: [
       S("09:00 – 09:45", [
-        I("301A","외과","외과 합병증의 정의","Dr. Sun Yong Kim"),
-        I("304a","종양","종양학","Dr. Kenji Hosoya"),
-        I("302a","신경","뇌파(EEG) 기초","Dr. Daisuke Hasegawa"),
-        I("303a","순환기","","")
+        I("301a","외과|중국어","후두마비와 윤상인두 이완불능증","Dr. Grace Pei-chun Lai 賴佩君"),
+        I("304a","외과","외과 합병증: 정의와 보고의 중요성","Dr. Sun Young Kim"),
+        I("304b","종양","개 다중심성 림프종 항암 프로토콜: CHOP 이후 전략","Dr. Kenji Hosoya"),
+        I("302a","일반","간담도 · 문맥전신단락(PSS) 외과 (구연발표)","AiCVS 구연발표 · 영어"),
+        I("302b","신경","뇌파(EEG) 임상 적용 I: 임상 EEG 기초","Dr. Daisuke Hasegawa"),
+        I("303a","일반","순환기 I (구연발표)","AiCVIM 구연발표 · 영어")
       ]),
       S("09:45 – 10:30", [
-        I("301A","외과","외과 합병증의 정의","Dr. Satoshi Tokunaga"),
-        I("","마취","마취과(302b) · 순환기(303a)","")
+        I("304a","외과","소동물 연부조직외과 합병증의 정의","Dr. Satoshi Tokunaga"),
+        I("302a","일반","비뇨기 · 고양이 구강건강 (구연발표)","AiCVS 구연발표 · 영어"),
+        K("301a · 302b · 303a · 304b", "앞 세션 그대로 이어짐 (10:30까지)")
       ]),
-      B("10:30 – 11:00", "커피 브레이크"),
+      B("10:30 – 11:00", "커피 브레이크 & 포스터"),
       S("11:00 – 11:45", [
-        I("301A","외과","비뇨기 라운드테이블 (Hill's)",""),
-        I("304a","종양","종양학","Dr. Kenji Hosoya"),
-        I("304b","외과","외과 합병증","Dr. Kei Hayashi"),
-        I("302a","신경","뇌파(EEG) 증례","Dr. Daisuke Hasegawa"),
-        I("","마취","마취과 · 순환기 일반연제","")
+        I("301a","외과|중국어","증상 조절을 넘어: 개·고양이 LUTD 장기 관리","Dr. Kenjiro Fukushima (Hill's) · 영어 강연 + AI 중국어 자막"),
+        I("304a","정형","정형외과 합병증: “아마 외과의사 탓일 것”","Dr. Kei Hayashi"),
+        I("304b","종양","IG/IMRT 10년 경험: 이룬 것과 남은 것","Dr. Kenji Hosoya"),
+        I("302a","일반","마취 · 수술실 안전 (구연발표)","AiCVS 구연발표 · 영어"),
+        I("302b","신경","뇌파(EEG) 임상 적용 II: 증례와 심화","Dr. Daisuke Hasegawa"),
+        I("303a","일반","순환기 II (구연발표)","AiCVIM 구연발표 · 영어")
       ]),
       S("11:45 – 12:30", [
-        I("301A","외과","패널 토론",""),
-        I("","마취","마취과(302b) · 순환기(303a)","")
+        I("304a","외과","외과 합병증 패널 토론","Monchanok Vijarnsorn (Thailand) · Chalika Wangdee (Thailand) · Jayson Tuan (Singapore)"),
+        I("302a","특별","AiCVS 분과 모임","11:45–13:30"),
+        K("301a · 302b · 303a · 304b", "앞 세션 그대로 이어짐 (12:30까지)")
       ]),
       B("12:30 – 13:30", "점심 & 포스터"),
       S("13:30 – 14:15", [
-        I("301A","순환기|중국어","소형견 판막질환 · 커지는 심장","Dr. Matthew Miller"),
-        I("304a","범아시아","마취 · 외과 교육 시스템","Dr. Naomi Shimizu")
+        I("301a","순환기|중국어","판막성 심장질환: 작은 개, 점점 커지는 심장","Dr. Matthew W. Miller 孟唐 · 영어 + 중국어"),
+        I("304a","범아시아","ECVS · ACVS 해설 Part 1: 역사와 조직","Dr. Naomi Shimizu · Dr. Ming Lu"),
+        I("302e","특별","Dry Lab · 단계별 비익성형술 (사전등록 마감 · 13:00–15:00 · 302e로 이동)","Dr. Nai-Chieh Liu"),
+        I("303a","특별","AiCVIM 레지던시 프로그램 멘토 미팅","")
       ]),
       S("14:15 – 15:00", [
-        I("304a","범아시아","마취 · 외과 교육 시스템","Dr. Ming Lu"),
-        I("304b","내과","개 부신피질기능저하증 최신 지견","Dr. Masahiko Sato")
+        I("304a","범아시아","ECVS · ACVS 해설 Part 2: 자격과 시험","Dr. Naomi Shimizu · Dr. Ming Lu"),
+        I("304b","내과","개 부신피질기능저하증 최신 지견","Dr. Masahiko Sato (Royal Canin)"),
+        I("303a","특별","AiSVIM · AiCVIM 총회",""),
+        K("301a · 302b", "앞 세션 그대로 이어짐 (302b Dry Lab은 302e에서 15:00까지)")
       ]),
-      B("15:00 – 15:30", "커피 브레이크"),
+      B("15:00 – 15:30", "커피 브레이크 & 포스터"),
       S("15:30 – 16:15", [
-        I("301A","순환기|중국어","고양이 심근질환","Dr. Matthew Miller"),
-        I("304a","범아시아","수의마취 레지던트 기준 ACVAA · ECVAA","Dr. Daniel Pang"),
-        I("304b","내과","고양이 당뇨병 최신 지견","Dr. Masahiko Sato"),
-        I("302b","특별","벨로키랍토르 외상 외과 관리","Dr. Lih Seng Yeh")
+        I("301a","순환기|중국어","고양이 심근질환: 두꺼운 심장 · 얇은 심장 · 혈전","Dr. Matthew W. Miller 孟唐 · 영어 + 중국어"),
+        I("304a","범아시아","수의마취 레지던트 수련 기준: ACVAA · ECVAA","Dr. Daniel Pang"),
+        I("304b","내과","고양이 당뇨병 최신 지견","Dr. Masahiko Sato (Royal Canin)"),
+        I("302a","특별","AiCVS 수상자 선정 회의",""),
+        I("302b","특별|중국어","공룡 외과: 백악기 수각류 벨로키랍토르 외상 수술","Dr. Lih-Seng Yeh 葉力森"),
+        I("303a","특별","AiCVIM 수상자 선정 회의","")
       ]),
       S("16:15 – 17:00", [
-        I("304a","범아시아","패널 토론","")
+        I("304a","범아시아","패널 토론 · 마취·외과 교육 시스템","Kenji Tani · Satoshi Takagi · Inhyung Lee(이인형) · Jun Tamura · Yu Ueda · Ryohei Nishimura"),
+        K("301a · 302b · 303a · 304b", "앞 세션 그대로 이어짐 (17:00까지)")
       ]),
-      B("17:00 – 17:20", "폐회식 및 시상식", "brk--big")
+      B("17:00 – 17:20", "폐회식 및 시상식 (AiCVS 304a · AiCVIM 304b)", "brk--big")
     ]
   };
 
@@ -1611,12 +1683,30 @@
   }
 
   document.getElementById("legend").innerHTML =
-    ["외과 AiCVS","내과 AiCVIM","순환기","종양","신경","마취","범아시아","중국어"].map(function(k){
+    ["외과 AiCVS","MIS·IVR","내과 AiCVIM","순환기","종양","신경","마취","기도","범아시아","특별","중국어"].map(function(k){
       var key = k.split(" ")[0];
       return '<span class="tr ' + (TRACK_CLASS[key] || "t-gen") + '">' + esc(k) + '</span>';
     }).join("");
 
+  function renderStreams(day){
+    var list = STREAMS[day] || [];
+    var html = '<div class="streamcard"><p class="streamcard__kick">룸별 스트림 · 오전 / 오후</p><div class="stgrid">';
+    list.forEach(function(s){
+      if (s.note){
+        html += '<div class="strow strow--one"><span class="room">' + esc(s.room) + '</span>' +
+                '<div class="st__one">' + esc(s.note) + '</div></div>';
+      } else {
+        html += '<div class="strow"><span class="room">' + esc(s.room) + '</span>' +
+                '<div class="st__c"><b>오전</b>' + esc(s.am) + '</div>' +
+                '<div class="st__c"><b>오후</b>' + esc(s.pm) + '</div></div>';
+      }
+    });
+    html += '</div></div>';
+    document.getElementById("streams").innerHTML = html;
+  }
+
   function renderProgram(day){
+    renderStreams(day);
     var rows = PROGRAM[day] || [];
     var html = "";
     rows.forEach(function(r){
@@ -1627,6 +1717,11 @@
       }
       html += '<div class="slot"><div class="slot__time">' + esc(r.t) + '</div><div class="items">';
       r.items.forEach(function(it){
+        if (it.cont){
+          html += '<div class="item item--cont"><span class="room">' + esc(it.room) + '</span>' +
+                  '<span class="c">' + esc(it.title) + '</span></div>';
+          return;
+        }
         var badges = "";
         if (it.room) badges += '<span class="room">' + esc(it.room) + '</span>';
         String(it.track).split("|").forEach(function(tk){
