@@ -231,6 +231,53 @@
   .resv dd{margin:0;line-height:1.5}
   .resv__link{display:inline-block;margin-top:10px;font-size:12.5px;font-weight:650;color:var(--accent);text-decoration:none}
   .resv__link:hover{text-decoration:underline}
+  .resv__acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px}
+  .resv__acts .resv__link{margin-top:0}
+
+  /* ── 메뉴 · 바우처 상세 ── */
+  .tl button.ev{
+    display:block;width:100%;text-align:left;border:0;background:none;color:inherit;
+    font:inherit;padding:0 0 0 16px;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  }
+  .tl button.ev:active{opacity:.75}
+  .tl .ev .tag--go{background:var(--accent-soft);color:var(--accent)}
+  .vouch{background:var(--card-2);box-shadow:inset 3px 0 0 var(--accent)}
+  .vouch .resv__k{color:var(--accent)}
+  .vouch__pill{display:inline-block;margin:8px 0 0;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:750;
+    background:var(--accent-soft);color:var(--accent)}
+
+  /* ── 추천 메뉴 시트 ── */
+  .menusheet{position:fixed;inset:0;z-index:95;display:flex;align-items:flex-end;justify-content:center;background:rgba(4,8,15,.68)}
+  .menusheet[hidden]{display:none}
+  .menusheet__panel{
+    width:100%;max-width:620px;max-height:92vh;display:flex;flex-direction:column;overflow:hidden;
+    background:var(--bg);border:1px solid var(--line);border-radius:20px 20px 0 0;box-shadow:var(--shadow-lg);
+  }
+  @media(min-width:700px){.menusheet{align-items:center}.menusheet__panel{border-radius:20px;max-height:88vh}}
+  .menusheet__head{display:flex;align-items:flex-start;gap:10px;padding:14px 15px 11px;background:var(--card);border-bottom:1px solid var(--line)}
+  .menusheet__kick{display:block;font-size:10.5px;font-weight:750;letter-spacing:.04em;color:var(--sun)}
+  .menusheet__title{margin:2px 0 0;font-size:16px;font-weight:800;letter-spacing:-.02em;line-height:1.35}
+  .menusheet__sub{display:block;margin-top:3px;font-size:11.8px;color:var(--muted);line-height:1.45}
+  .menusheet__x{margin-left:auto;flex:0 0 auto;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);
+    background:var(--card-2);color:var(--text);display:grid;place-items:center;font-size:14px;line-height:1}
+  .menusheet__body{overflow:auto;-webkit-overflow-scrolling:touch;padding:12px 13px calc(18px + env(safe-area-inset-bottom))}
+  .mitem{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:0 0 11px}
+  .mitem:last-of-type{margin-bottom:0}
+  .mitem__ph{position:relative;display:flex;gap:2px;background:var(--line);aspect-ratio:16/9;overflow:hidden}
+  .mitem__ph--two{aspect-ratio:32/9}
+  .mitem__ph button{position:relative;flex:1 1 0;min-width:0;height:100%;display:block;padding:0;border:0;background:none;overflow:hidden;cursor:zoom-in;-webkit-tap-highlight-color:transparent}
+  .mitem__ph img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+  .mitem__ph button:active img{opacity:.85}
+  .mitem__i{padding:10px 13px 12px}
+  .mitem__nm{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .mitem__cn{font-size:14.5px;font-weight:750;letter-spacing:-.01em;line-height:1.4}
+  .mitem__pr{margin-left:auto;white-space:nowrap;font-size:11.5px;font-weight:750;color:var(--sun);background:var(--sun-soft);padding:2px 8px;border-radius:999px}
+  .mitem__ko{display:block;margin-top:2px;font-size:12.2px;font-weight:700;color:var(--accent);letter-spacing:-.01em}
+  .mitem p{margin:6px 0 0;font-size:12.5px;color:var(--muted);line-height:1.55}
+  .menusheet__note{margin:2px 2px 0;padding:10px 12px;border-radius:12px;background:var(--card-2);border:1px solid var(--line);font-size:12px;color:var(--text);line-height:1.55}
+  .menusheet__note b{color:var(--sun)}
+  .menusheet__src{margin:0 2px;font-size:10.8px;color:var(--muted);opacity:.85;line-height:1.5}
+  body.menusheet-open{overflow:hidden}
 
   /* ── program ── */
   .seg{
@@ -411,7 +458,7 @@
 
   /* ── 사진 크게 보기 ── */
   .photobig{
-    position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+    position:fixed;inset:0;z-index:97;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
     padding:calc(56px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));
     background:rgba(4,8,15,.95);text-align:center;
   }
@@ -887,7 +934,7 @@
         <li><time>07:30</time><div class="ev"><b>호텔 조식</b></div></li>
         <li><time>09:00</time><div class="ev ev--star"><b>AiCVS · AiCVIM Day 2</b><small>09:00–17:20 · 상세는 ‘강의표’ 탭</small></div></li>
         <li><time>17:20</time><div class="ev"><b>폐회식 및 시상식</b><small>AiCVS 304a · AiCVIM 304b</small></div></li>
-        <li><time>19:30</time><div class="ev ev--star"><b>저녁 식사 · 紅陶上海湯包 <span class="tag">예약 완료</span></b><small>한라이 대호텔 10층 · 성인 3명 · 90분 제한 · 19:40까지 좌석 유지</small></div></li>
+        <li><time>19:30</time><button class="ev ev--star" type="button" data-menu="hongtao" aria-haspopup="dialog"><b>저녁 식사 · 紅陶上海湯包 <span class="tag">예약 완료</span> <span class="tag tag--go">추천 메뉴 보기 ▸</span></b><small>한라이 대호텔 10층 · 성인 3명 · 90분 제한 · 19:40까지 좌석 유지 — 탭하면 메뉴 사진</small></button></li>
         <li><time>밤</time><div class="ev ev--open"><b>식사 뒤 자유시간</b><small>호텔까지 도보 15분(1.0km) / 차 6분 — ‘할 일’ 탭의 후보 중에서 그때 정합니다</small></div></li>
       </ul>
 
@@ -903,21 +950,39 @@
           <dt>메뉴</dt><dd>상하이 샤오롱바오 · 게살 성젠바오 · 표향 갈비튀김 + 새우계란볶음밥 · 닭고기탕 &amp; 파기름 비빔면</dd>
           <dt>길</dt><dd>호텔 인디고에서 도보 15분(1.0km) / 차 6분 · 漢神百貨와 같은 건물, 엘리베이터로 10층</dd>
         </dl>
-        <a class="resv__link" href="https://maps.google.com/?q=22.619528,120.296637" target="_blank" rel="noopener">구글맵에서 열기 ↗</a>
+        <div class="resv__acts">
+          <button class="btn btn--primary" type="button" data-menu="hongtao" aria-haspopup="dialog">추천 메뉴 · 사진 보기 (5종)</button>
+          <a class="resv__link" href="https://maps.google.com/?q=22.619528,120.296637" target="_blank" rel="noopener">구글맵에서 열기 ↗</a>
+        </div>
       </div>
     </article>
 
     <article class="card day" data-day="d4">
       <div class="day__head">
         <div class="day__date"><b>14</b><i>MON</i></div>
-        <div class="day__ttl"><b>귀국</b><span>12월 14일 월요일 · 공항 → BR172</span></div>
+        <div class="day__ttl"><b>귀국</b><span>12월 14일 월요일 · 호텔 점심(바우처) → 공항 → BR172</span></div>
       </div>
       <ul class="tl">
-        <li><time>08:00</time><div class="ev"><b>조식 후 체크아웃</b><small>짐은 프런트에 보관 · 시간 여유</small></div></li>
-        <li><time>점심</time><div class="ev ev--open"><b>점심은 그때 정하기</b><small>공항 전 한 끼 — ‘할 일’ 탭의 식사 후보 중에서</small></div></li>
-        <li><time>13:15</time><div class="ev"><b>공항 이동</b><small>KHH까지 MRT 약 25분 / 우버 약 20분</small></div></li>
+        <li><time>08:00</time><div class="ev"><b>조식 후 짐 정리</b><small>2F Wok on the Park 06:30–10:00 · 큰 짐은 프런트에 맡기고 마지막 정리</small></div></li>
+        <li><time>11:30</time><div class="ev ev--star"><b>점심 식사 · 호텔 인디고 <span class="tag">바우처 사용</span></b><small>11:30–12:30 · 1F CRAFT Café 추천 · 12:00 체크아웃은 식사 중간에 마치고 짐은 프런트 보관</small></div></li>
+        <li><time>13:15</time><div class="ev"><b>공항 이동</b><small>13:15 KHH 도착 목표 · MRT 약 25분 / 우버 약 20분</small></div></li>
         <li><time>15:45</time><div class="ev ev--star"><b>BR172 출발</b><small>19:40 인천 T1 도착</small></div></li>
       </ul>
+
+      <div class="resv vouch">
+        <span class="resv__k">12/14(월) 11:30–12:30 · 체크아웃 날</span>
+        <span class="resv__t">점심 식사 · 호텔 인디고 1F CRAFT Café</span>
+        <span class="vouch__pill">F&amp;B 바우처 NT$399</span>
+        <dl>
+          <dt>쓰는 곳</dt><dd><b>1F CRAFT Café</b> (08:00–21:00) — 호텔 인디고 직영. 풀드포크 버거, 과채 카레, 덮밥, 파스타·리소토 같은 단품 <b>NT$250–450</b>선에서 골라 바우처로 결제</dd>
+          <dt>주문</dt><dd>주문할 때 <b>바우처를 먼저 제시</b> — 먼저 내고 나중에 말하면 적용이 안 될 수 있습니다</dd>
+          <dt>제외</dt><dd>룸서비스·미니바 사용 불가</dd>
+          <dt>중복</dt><dd>세트 메뉴·회원 할인과 중복 불가 (단품 기준)</dd>
+          <dt>잔액</dt><dd>남은 금액은 <b>이월·현금 환불 불가</b> — 3인 금액을 한 번에 계산할 때 쓰는 편이 낫습니다</dd>
+          <dt>동선</dt><dd>11:30 식사 시작 → 12:00까지 체크아웃(짐 프런트 보관) → 12:30 식사 마침 → 13:15 공항 도착 목표</dd>
+        </dl>
+        <p class="resv__say">바우처 종류와 금액은 체크인 때 받은 호텔 안내 기준입니다 — 결제 전에 금액·사용처를 프런트나 CRAFT 직원에게 한 번 더 확인하세요.</p>
+      </div>
     </article>
   </section>
 
@@ -1108,7 +1173,21 @@
 <div class="photobig" id="photoBig" role="dialog" aria-modal="true" aria-label="사진 크게 보기" hidden>
   <button class="photobig-x" id="photoBigX" type="button" aria-label="닫기">✕</button>
   <img id="photoBigImg" alt="" decoding="async">
-  <div><b id="photoBigCap"></b><small>사진 · Google 지도</small></div>
+  <div><b id="photoBigCap"></b><small id="photoBigSrc">사진 · Google 지도</small></div>
+</div>
+
+<div class="menusheet" id="menuSheet" role="dialog" aria-modal="true" aria-label="추천 메뉴" hidden>
+  <div class="menusheet__panel" id="menuPanel">
+    <div class="menusheet__head">
+      <div>
+        <span class="menusheet__kick" id="menuKick">추천 메뉴</span>
+        <p class="menusheet__title" id="menuTitle"></p>
+        <span class="menusheet__sub" id="menuSub"></span>
+      </div>
+      <button class="menusheet__x" id="menuX" type="button" aria-label="메뉴 닫기">✕</button>
+    </div>
+    <div class="menusheet__body" id="menuBody"></div>
+  </div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -2186,6 +2265,7 @@
   var photoBig = document.getElementById("photoBig");
   var photoBigImg = document.getElementById("photoBigImg");
   var photoBigCap = document.getElementById("photoBigCap");
+  var photoBigSrcEl = document.getElementById("photoBigSrc");
   var photoBigX = document.getElementById("photoBigX");
   function showPhotoBig(on){
     if (!photoBig) return;
@@ -2194,22 +2274,109 @@
     if (!on && photoBigImg) photoBigImg.removeAttribute("src");
     if (on && photoBigX) photoBigX.focus();
   }
+  function openPhoto(src, alt, cap, credit){
+    if (!photoBigImg || !src) return;
+    photoBigImg.src = src;
+    photoBigImg.alt = alt || "";
+    if (photoBigCap) photoBigCap.textContent = cap || "";
+    if (photoBigSrcEl) photoBigSrcEl.textContent = credit || "사진 · Google 지도";
+    showPhotoBig(true);
+  }
   todoBox.addEventListener("click", function(e){
     var btn = e.target.closest("button.ph");
     if (!btn) return;
     e.preventDefault();
-    if (!photoBigImg) return;
-    photoBigImg.src = btn.getAttribute("data-src");
-    photoBigImg.alt = btn.getAttribute("data-alt") || "";
-    if (photoBigCap) photoBigCap.textContent = btn.getAttribute("data-cap") || "";
-    showPhotoBig(true);
+    openPhoto(btn.getAttribute("data-src"), btn.getAttribute("data-alt"), btn.getAttribute("data-cap"));
   });
   if (photoBigX) photoBigX.addEventListener("click", function(){ showPhotoBig(false); });
   if (photoBig) photoBig.addEventListener("click", function(e){
     if (e.target === photoBig || e.target === photoBigImg) showPhotoBig(false);
   });
+
+  /* ── 추천 메뉴 시트 ── */
+  var MENU = {
+    hongtao: {
+      kick: "추천 메뉴 · 음식 사진",
+      title: "紅陶上海湯包 · 홍타 상하이 탕바오",
+      sub: "한라이 대호텔 10F · 12/13(일) 19:30 · 성인 3명 · 90분 제한",
+      note: "차 자릿세 <b>1인 NT$50</b> + <b>봉사료 10%</b> 별도 — 위 가격은 음식값만입니다. 다섯 가지를 3인이 나눠 주문하면 음식 NT$1,240, 차 3인분 NT$150과 봉사료까지 대략 NT$1,530입니다.",
+      credit: "사진 · 매장 실제 사진(痞客邦 spirit0926, blog.pylin.org)",
+      src: "사진: 痞客邦 ‘跳。躍’ spirit0926(2025-04-05 방문) · blog.pylin.org ‘沙拉麵’(2023 방문) — 같은 매장에서 찍은 실제 메뉴 사진",
+      items: [
+        { cn:"上海小籠湯包", ko:"상하이 샤오롱바오", pr:"8알 NT$200",
+          imgs:[{ src:"images/hongtao-xlb.jpg", cap:"上海小籠湯包 8알" }],
+          d:"18주름 얇은 피 속에 진한 육즙이 가득한 대표 기본 메뉴. 숟가락에 올려 피를 살짝 열어 국물부터, 이어서 생강채·간장·식초에 찍어 드세요. 3인이면 8알 한 통을 나눠 먹기 좋습니다." },
+        { cn:"招牌蟹粉生煎湯包", ko:"게살 성젠바오", pr:"6알 NT$280",
+          imgs:[{ src:"images/hongtao-shengjian.jpg", cap:"招牌蟹粉生煎湯包 6알" }],
+          d:"바닥은 바삭하게 굽고 위는 촉촉하게 익힌 한정 수량 인기 메뉴. 주철 냄비에 담겨 깨·파를 올려 나오고, 게살 향이 도는 육즙이 진합니다 — 매우 뜨거우니 한 입에 넣지 말고 반으로 나눠 드세요." },
+        { cn:"飄香排骨 + 蝦仁肉絲蛋炒飯", ko:"표향 갈비튀김 + 새우계란볶음밥", pr:"NT$200 + NT$270",
+          imgs:[{ src:"images/hongtao-ribs.jpg", cap:"飄香排骨 NT$200" },{ src:"images/hongtao-friedrice.jpg", cap:"蝦仁肉絲蛋炒飯 NT$270" }],
+          d:"짭조름한 대만식 돈육 갈비튀김과 고슬고슬한 볶음밥 대표 조합. 갈비는 얇은 튀김옷에 살코기가 부드럽고, 볶음밥은 새우·계란·고기채가 고루 들어갔습니다." },
+        { cn:"原盅雞湯 + 蔥油乾拌麵", ko:"원중 닭고기탕 & 파기름 비빔면", pr:"NT$290",
+          imgs:[{ src:"images/hongtao-noodle.jpg", cap:"蔥油乾拌麵" },{ src:"images/hongtao-chickensoup.jpg", cap:"原盅雞湯" }],
+          d:"담백하게 찐 닭육수 탕과 향긋한 파기름 비빔면이 각각 그릇에 나오는 세트. 탕은 맑고 기름지지 않아 마무리에 좋고, 면은 파기름·간장에 비벼 고슬고슬하게." },
+        { cn:"綠豆煎餅 / 豆沙小包", ko:"녹두전병 / 팥 소롱바오", pr:"NT$220 / NT$150",
+          imgs:[{ src:"images/hongtao-mungbean.jpg", cap:"綠豆煎餅 NT$220" },{ src:"images/hongtao-dousha.jpg", cap:"豆沙小包 8알 NT$150" }],
+          d:"식사 마무리로 좋은 달콤·담백 디저트. 녹두전병은 얇게 지져 깨를 뿌린 전병을 잘라 내고, 팥 소롱바오는 작은 찐빵 8알에 팥소가 가득합니다. 셋이 나눌 때는 둘 다 주문해도 좋습니다." }
+      ]
+    }
+  };
+  var menuSheet = document.getElementById("menuSheet");
+  var menuPanel = document.getElementById("menuPanel");
+  var menuKick = document.getElementById("menuKick");
+  var menuTitle = document.getElementById("menuTitle");
+  var menuSub = document.getElementById("menuSub");
+  var menuBody = document.getElementById("menuBody");
+  var menuX = document.getElementById("menuX");
+  var menuReturn = null;
+
+  function renderMenu(key){
+    var m = MENU[key];
+    if (!m) return false;
+    menuKick.textContent = m.kick;
+    menuTitle.textContent = m.title;
+    menuSub.textContent = m.sub;
+    menuBody.innerHTML = m.items.map(function(it){
+      return '<article class="mitem">' +
+        '<div class="mitem__ph' + (it.imgs.length > 1 ? ' mitem__ph--two' : '') + '">' + it.imgs.map(function(im){
+          return '<button type="button" data-big="1" data-src="' + esc(im.src) + '" data-alt="' + esc(im.cap) +
+            '" data-cap="' + esc(im.cap) + '" data-credit="' + esc(m.credit) + '">' +
+            '<img loading="lazy" decoding="async" src="' + esc(im.src) + '" alt="' + esc(im.cap) + '"></button>';
+        }).join("") + '</div>' +
+        '<div class="mitem__i"><div class="mitem__nm"><span class="mitem__cn" lang="zh-Hant">' + esc(it.cn) + '</span>' +
+        '<span class="mitem__pr">' + esc(it.pr) + '</span></div>' +
+        '<span class="mitem__ko">' + esc(it.ko) + '</span><p>' + it.d + '</p></div></article>';
+    }).join("") + '<p class="menusheet__note">' + m.note + '</p><p class="menusheet__src">' + m.src + '</p>';
+    return true;
+  }
+  function showMenu(on){
+    if (!menuSheet) return;
+    menuSheet.hidden = !on;
+    document.body.classList.toggle("menusheet-open", on);
+    if (on && menuX) menuX.focus();
+    if (on && menuBody) menuBody.scrollTop = 0;
+    if (!on && menuReturn && menuReturn.focus) { try { menuReturn.focus(); } catch(e){} }
+    if (!on) menuReturn = null;
+  }
+  document.addEventListener("click", function(e){
+    var opener = e.target.closest("[data-menu]");
+    if (opener){
+      menuReturn = opener;
+      if (renderMenu(opener.getAttribute("data-menu"))) showMenu(true);
+      return;
+    }
+    var ph = e.target.closest("[data-big]");
+    if (ph && menuPanel && menuPanel.contains(ph)){
+      e.preventDefault();
+      openPhoto(ph.getAttribute("data-src"), ph.getAttribute("data-alt"), ph.getAttribute("data-cap"), ph.getAttribute("data-credit"));
+    }
+  });
+  if (menuX) menuX.addEventListener("click", function(){ showMenu(false); });
+  if (menuSheet) menuSheet.addEventListener("click", function(e){ if (e.target === menuSheet) showMenu(false); });
   document.addEventListener("keydown", function(e){
-    if (e.key === "Escape" && photoBig && !photoBig.hidden) showPhotoBig(false);
+    if (e.key !== "Escape") return;
+    if (photoBig && !photoBig.hidden) { showPhotoBig(false); return; }
+    if (menuSheet && !menuSheet.hidden) showMenu(false);
   });
 
   todoBox.addEventListener("change", function(e){
