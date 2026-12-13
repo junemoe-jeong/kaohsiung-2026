@@ -216,6 +216,22 @@
   .tl .ev--open::before{background:transparent;border-style:dashed;border-color:var(--muted);opacity:.75}
   .tl .ev--open b{color:var(--muted);font-weight:600}
 
+  /* ── 일정 카드 안의 예약 상세 ── */
+  .resv{
+    margin:2px 0 8px;padding:13px 14px 12px;border-radius:var(--r-md);
+    background:var(--card-2);border:1px solid var(--line);box-shadow:inset 3px 0 0 var(--sun);
+  }
+  .resv__k{display:block;font-size:11px;font-weight:750;letter-spacing:.02em;color:var(--sun)}
+  .resv__t{display:block;font-size:15px;font-weight:750;letter-spacing:-.02em;margin-top:2px}
+  .resv__cn{margin:5px 0 0;font-size:12.5px;color:var(--muted)}
+  .resv__say{margin:6px 0 0;font-size:12.5px;color:var(--muted);line-height:1.55}
+  .resv__say span{color:var(--text)}
+  .resv dl{margin:10px 0 0;display:grid;grid-template-columns:46px 1fr;gap:5px 10px;font-size:12.5px}
+  .resv dt{color:var(--muted);font-weight:700;font-size:11.5px;padding-top:1px}
+  .resv dd{margin:0;line-height:1.5}
+  .resv__link{display:inline-block;margin-top:10px;font-size:12.5px;font-weight:650;color:var(--accent);text-decoration:none}
+  .resv__link:hover{text-decoration:underline}
+
   /* ── program ── */
   .seg{
     display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;margin-bottom:16px;
@@ -865,14 +881,30 @@
     <article class="card day" data-day="d3">
       <div class="day__head">
         <div class="day__date"><b>13</b><i>SUN</i></div>
-        <div class="day__ttl"><b>학회 Day 2 &amp; 폐회</b><span>12월 13일 일요일 · KEC</span></div>
+        <div class="day__ttl"><b>학회 Day 2 &amp; 폐회</b><span>12월 13일 일요일 · KEC · 저녁 19:30 紅陶上海湯包</span></div>
       </div>
       <ul class="tl">
         <li><time>07:30</time><div class="ev"><b>호텔 조식</b></div></li>
         <li><time>09:00</time><div class="ev ev--star"><b>AiCVS · AiCVIM Day 2</b><small>09:00–17:20 · 상세는 ‘강의표’ 탭</small></div></li>
         <li><time>17:20</time><div class="ev"><b>폐회식 및 시상식</b><small>AiCVS 304a · AiCVIM 304b</small></div></li>
-        <li><time>밤</time><div class="ev ev--open"><b>자유시간</b><small>학회가 끝난 뒤는 비워 둠 — ‘할 일’ 탭의 후보 중에서 그때 정합니다</small></div></li>
+        <li><time>19:30</time><div class="ev ev--star"><b>저녁 식사 · 紅陶上海湯包 <span class="tag">예약 완료</span></b><small>한라이 대호텔 10층 · 성인 3명 · 90분 제한 · 19:40까지 좌석 유지</small></div></li>
+        <li><time>밤</time><div class="ev ev--open"><b>식사 뒤 자유시간</b><small>호텔까지 도보 15분(1.0km) / 차 6분 — ‘할 일’ 탭의 후보 중에서 그때 정합니다</small></div></li>
       </ul>
+
+      <div class="resv">
+        <span class="resv__k">12/13(일) 19:30 · 예약 완료 · 성인 3명</span>
+        <span class="resv__t">紅陶上海湯包 · 홍타 상하이 탕바오</span>
+        <p class="resv__cn" lang="zh-Hant">高雄漢來大飯店 10F · 前金區成功一路266號</p>
+        <p class="resv__say">택시 기사님께 <span lang="zh-Hant">「請載我到成功一路266號的漢來大飯店」</span> — “성공1로 266호 한라이 대호텔로 가 주세요”</p>
+        <dl>
+          <dt>예약</dt><dd>성인 3명 · 예약자 <b>Mr. Jeong</b> — 도착하면 이 이름으로 말하면 됩니다</dd>
+          <dt>좌석</dt><dd>19:30 입장 · 식사는 <b>90분</b>까지 · 예약 시간부터 10분(19:40)이 지나면 자리가 풀립니다 → 19:20까지 도착 권장</dd>
+          <dt>영업</dt><dd>저녁 17:30–21:30 · 예약 문의 07-213-5751 (호텔 대표 07-216-1766)</dd>
+          <dt>메뉴</dt><dd>상하이 샤오롱바오 · 게살 성젠바오 · 표향 갈비튀김 + 새우계란볶음밥 · 닭고기탕 &amp; 파기름 비빔면</dd>
+          <dt>길</dt><dd>호텔 인디고에서 도보 15분(1.0km) / 차 6분 · 漢神百貨와 같은 건물, 엘리베이터로 10층</dd>
+        </dl>
+        <a class="resv__link" href="https://maps.google.com/?q=22.619528,120.296637" target="_blank" rel="noopener">구글맵에서 열기 ↗</a>
+      </div>
     </article>
 
     <article class="card day" data-day="d4">
@@ -1187,6 +1219,8 @@
       addr:"신싱구 중산1로 4호 · MRT 중앙공원역 도보권", memo:"3박 숙소 · 도보권에 식당·백화점·이자카야가 모여 있습니다" },
     kec:{ name:"가오슝 전람관 (KEC)", short:"KEC", kind:"확정 · 학회장", cat:"venue", ll:[22.607874,120.298332],
       addr:"첸전구 청궁2로 39", memo:"AiCVS · AiCVIM 2026 · 호텔에서 우버 약 10분" },
+    hongtao:{ name:"紅陶上海湯包 · 한라이 대호텔 10F", short:"紅陶", kind:"확정 · 저녁 예약", cat:"food", ll:[22.619528,120.296637],
+      addr:"첸진구 성공1로 266호 10층", memo:"12/13(일) 19:30 · 성인 3명 예약 · 90분 제한 · 호텔에서 도보 15분(1.0km)" },
 
     /* ── 아래는 모두 아직 정하지 않은 후보 (회색 점) ── */
     jiusang:{ name:"九桑居酒屋", short:"九桑", kind:"후보 · 이자카야", cat:"food", cand:true, ll:[22.6226232,120.3043988],
@@ -1241,9 +1275,9 @@
     d2:{ label:"12/12 토", date:"12월 12일 토요일 · 학회 Day 1 & 갈라 디너",
       note:"호텔 → KEC 3층(확정) · 등록 08:20 · 17:30 디너 입장(305호)",
       stops:[{id:"hotel",t:"07:30"},{id:"kec",t:"08:20"}] },
-    d3:{ label:"12/13 일", date:"12월 13일 일요일 · 학회 Day 2",
-      note:"호텔 → KEC(확정) · 17:20 폐회식",
-      stops:[{id:"hotel",t:"07:30"},{id:"kec",t:"09:00"}] },
+    d3:{ label:"12/13 일", date:"12월 13일 일요일 · 학회 Day 2 · 저녁 예약",
+      note:"호텔 → KEC(확정) · 17:20 폐회식 · 19:30 紅陶上海湯包(3인 예약)",
+      stops:[{id:"hotel",t:"07:30"},{id:"kec",t:"09:00"},{id:"hongtao",t:"19:30"}] },
     d4:{ label:"12/14 월", date:"12월 14일 월요일 · 귀국",
       note:"호텔 → 공항(확정) · 15:45 BR172 → 19:40 인천 T1",
       stops:[{id:"hotel",t:"08:00"},{id:"airport",t:"13:15"}] }
@@ -1491,9 +1525,9 @@
     } else if (now < ret){
       num.textContent = "D-DAY";
       ttl.textContent = "출장 기간";
-      sub.textContent = (now < new Date("2026-12-13T09:00:00+08:00"))
+      sub.textContent = (now < new Date("2026-12-12T21:00:00+08:00"))
         ? "12/12(토) 갈라 디너 17:30 입장 · 18:00 착석 · 305호"
-        : "12/13(일) 17:20 폐회 · 12/14(월) 15:45 BR172 귀국";
+        : "12/13(일) 17:20 폐회 · 19:30 紅陶上海湯包 저녁(3인 예약) · 12/14(월) 15:45 BR172 귀국";
     } else {
       num.textContent = "완료";
       ttl.textContent = "출장 종료";
@@ -1813,7 +1847,7 @@
   /* ── 할 일 목록 (시각 없이, 셋이 그때 정하는 후보) ── */
   var TODO_KEY = "kaohsiung2026:todo:v1";
   var TODO = [
-    { id:"meal", title:"셋이 함께 · 식사", sub:"9곳 · 뭘 먹는지·분위기·값까지", items:[
+    { id:"meal", title:"셋이 함께 · 식사", sub:"9곳 · 12/13(일) 저녁은 紅陶上海湯包 예약 완료", items:[
       { id:"jiusang", name:"九桑居酒屋", meta:"도보 7분(0.5km) · 17:30–01:30 · 매일 · 평점 4.9",
         img:{src:"images/jiusang.jpg", alt:"九桑居酒屋 — 간장 양념에 구운 갈비와 채소"},
         facts:[
